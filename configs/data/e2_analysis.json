@@ -1,0 +1,20 @@
+
+{
+  "comment": "Exploratory dataset analysis for E2.",
+  "sft": {
+    "analysis_magicoder": {
+      "registry": "magicoder",
+      "max_docs": 1000,
+      "seed": 42
+    },
+    "analysis_mbpp": {
+      "registry": "mbpp",
+      "seed": 42
+    },
+    "analysis_tinygsm": {
+      "registry": "tinygsm",
+      "max_docs": 1000,
+      "seed": 42
+    }
+  }
+}
