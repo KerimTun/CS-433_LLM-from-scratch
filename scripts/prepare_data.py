@@ -6,16 +6,26 @@ split, manifest).
 !!! DO NOT MODIFY THIS FILE: it defines the catalog of allowed datasets. Graders use our own copy. !!!
 
     python -m scripts.prepare_data --list                                # the catalog (and what you have built)
-    python -m scripts.prepare_data --config configs/data/baseline.json  # build everything a config declares
+    python -m scripts.prepare_data --config configs/data/baseline.json   # build everything a config declares
     python -m scripts.prepare_data --config configs/data/baseline.json --only fineweb,gsm8k
     python -m scripts.prepare_data --rl                                  # the RL problems (fixed, see nanochat/rl.py)
 
-The catalog has two disjoint parts: PRETRAINING datasets (large text corpora, read as documents) and POST-TRAINING
-datasets (problems with solutions and chat, read as conversations by SFT). A dataset is in exactly one of them.
+    
+
+The catalog has two disjoint parts: 
+
+    - PRETRAINING   datasets (large text corpora, read as documents) and 
+    - POST-TRAINING datasets (problems with solutions and chat, read as conversations by SFT). 
+
+A dataset is in exactly one of them.
+
+
 The RL problems are not yours to choose: they are a fixed selection of three post-training datasets.
+
 
 A data config declares the sources to build. Every source is a dataset of the catalog, under a name of your choice
 (the same dataset can be built several times, e.g. with different filters):
+
 {
   "pretrain": {
     "fineweb":      {"registry": "fineweb", "num_shards": 4},
@@ -27,19 +37,40 @@ A data config declares the sources to build. Every source is a dataset of the ca
     "tinygsm":      {"registry": "tinygsm", "max_docs": 21000}
   }
 }
-Optional keys for every source: num_shards (pretraining: how many parquet files to download), max_docs,
-val_docs (pretraining) / val_fraction (SFT), seed, filter, data_flops, notes.
+
+
+Optional keys for every source: 
+    num_shards (pretraining: how many parquet files to download), 
+    max_docs,
+    val_docs (pretraining) / val_fraction (SFT), 
+    seed, 
+    filter, 
+    data_flops, 
+    notes.
+
   filter      "module:function", called as function(document, record) -> bool: keep the document or not. `record`
               is the raw row (e.g. FineWeb's "language_score"). A filter only SELECTS: it cannot change documents.
               Filters run in order in one process, so they may keep state (e.g. an index for near-dedup).
-  data_flops  FLOPs spent by models (e.g. a quality classifier) to score or select this data: counted in C_data.
-The names are what you use in mixtures: --mixture "fineweb:0.8,finemath:0.2" (pretraining),
---mixture "gsm8k:4,tinygsm:1" (SFT). Build outputs and manifests go to $NANOCHAT_BASE_DIR/data/.
 
-RULES (see the project description): only the datasets of this catalog may be used, and you may not create
-synthetic data of your own (no generated, rewritten or augmented text, by a program or by a model). Selecting,
-filtering, deduplicating, repeating and mixing catalog data is up to you. Decontamination against the validation
-suite is automatic; graders repeat it against the hidden suite.
+  data_flops  FLOPs spent by models (e.g. a quality classifier) to score or select this data: counted in C_data.
+
+  
+The names are what you use in mixtures: 
+
+    --mixture "fineweb:0.8,finemath:0.2"    (pretraining),
+    --mixture "gsm8k:4,tinygsm:1"           (SFT). Build outputs and manifests go to $NANOCHAT_BASE_DIR/data/.
+
+    
+
+RULES (see the project description): 
+
+    -   only the datasets of this catalog may be used, and you may not create synthetic data of your own 
+        (no generated, rewritten or augmented text, by a program or by a model). 
+
+    -   Selecting, filtering, deduplicating, repeating and mixing catalog data is up to you. 
+
+    -   Decontamination against the validation suite is automatic; graders repeat it against the hidden suite.
+
 """
 
 import os
@@ -225,13 +256,13 @@ def describe():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Build training data with the standard pipeline")
-    parser.add_argument("--config", type=str, default=None, help="data config (json), see configs/data/")
-    parser.add_argument("--only", type=str, default=None, help="comma-separated source names to build (default: all in the config)")
-    parser.add_argument("--list", action="store_true", help="list the dataset catalog")
-    parser.add_argument("--rl", action="store_true", help="build the fixed RL problems (needed by scripts/chat_rl.py)")
-    parser.add_argument("--num-workers", type=int, default=max(1, min(16, (os.cpu_count() or 2) - 1)), help="parallel downloads / decontamination workers")
-    parser.add_argument("--force", action="store_true", help="rebuild even if the manifest is up to date")
-    parser.add_argument("--extra-suite", type=str, action="append", default=[], help=argparse.SUPPRESS) # staff: also decontaminate against these
+    parser.add_argument("--config"      , type=str              , default=None      , help="data config (json), see configs/data/")
+    parser.add_argument("--only"        , type=str              , default=None      , help="comma-separated source names to build (default: all in the config)")
+    parser.add_argument("--list"        , action="store_true"   , help="list the dataset catalog")
+    parser.add_argument("--rl"          , action="store_true"   , help="build the fixed RL problems (needed by scripts/chat_rl.py)")
+    parser.add_argument("--num-workers" , type=int              , default=max(1, min(16, (os.cpu_count() or 2) - 1)), help="parallel downloads / decontamination workers")
+    parser.add_argument("--force"       , action="store_true"   , help="rebuild even if the manifest is up to date")
+    parser.add_argument("--extra-suite" , type=str              , action="append"   , default=[]                    , help=argparse.SUPPRESS) # staff: also decontaminate against these
     args = parser.parse_args()
     if args.list or (args.config is None and not args.rl):
         describe()
