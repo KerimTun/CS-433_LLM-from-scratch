@@ -1,5 +1,0 @@
-Resolved 152 packages in 3ms
-Checked 92 packages in 129ms
-=== pretrain source 'fineweb': {'registry': 'fineweb', 'num_shards': 4}
-Downloaded 00000.parquet
-slurmstepd: error: *** JOB 5128579 ON kl002 CANCELLED AT 2026-11-30T09:30:53 ***
