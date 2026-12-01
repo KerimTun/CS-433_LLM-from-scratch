@@ -1,0 +1,24 @@
+NANOCHAT_BASE_DIR=/scratch/yassin/nanochat_d12 | rows of 1025 tokens, 512 per step (524,288 tokens), micro-batches of 32
+
+=== REFERENCE: gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1
+  source             convs       tokens   share   supervised  tok/conv
+  mbpp               3,568      570,880    1.3%      345,472       160
+  smoltalk          46,000   32,962,018   75.5%   25,921,266       717
+  gsm8k             28,400    5,043,972   11.5%    2,963,628       178
+  tinygsm           21,000    5,094,783   11.7%    3,623,912       243
+  total             98,968   43,671,653           32,854,278
+  packed rows: 43,211 (1.4% padding) -> one full pass = 85 steps
+  OK for --num-iterations=85: the run sees ~100% of this mixture, same shares (the mixture is shuffled)
+
+=== mixture 1: gsm8k:4,mbpp:8,tinygsm:1,metamathqa:0.63
+  source             convs       tokens   share   supervised  tok/conv
+  metamathqa       146,921   33,262,244   75.6%   23,666,199       226
+  tinygsm           21,000    5,094,783   11.6%    3,623,912       243
+  gsm8k             28,400    5,043,972   11.5%    2,963,628       178
+  mbpp               3,568      570,880    1.3%      345,472       160
+  total            199,889   43,971,879           30,599,211
+  packed rows: 44,165 (2.9% padding) -> one full pass = 87 steps
+  vs reference: 1.01x the tokens, 87 vs 85 steps
+  OK for --num-iterations=85: the run sees ~98% of this mixture, same shares (the mixture is shuffled)
+
+Reference estimate: 85 steps vs the real E0 run: 85 steps (match)
