@@ -1,0 +1,446 @@
+downloading uv 0.13.10 x86_64-unknown-linux-gnu
+installing to /home/yassin/.local/bin
+  uv
+  uvx
+everything's installed!
+Resolved 152 packages in 4ms
+Checked 92 packages in 110ms
+=== pretrain source 'finemath': {'registry': 'finemath', 'num_shards': 1, 'max_docs': 50000}
+[finemath] part 1/1: 104,680 unique documents, 0 contaminated
+[finemath] built: {'raw': 104680, 'empty': 0, 'filtered': 0, 'duplicates': 0, 'contaminated': 0, 'train': 50000, 'val': 2000} -> /scratch/yassin/nanochat/data/finemath (fingerprint bc6168897487)
+=== pretrain source 'codeparrot': {'registry': 'codeparrot', 'num_shards': 1, 'max_docs': 20000}
+Downloaded 00000.parquet
+[codeparrot] part 1/1: 49,796 unique documents, 0 contaminated
+[codeparrot] built: {'raw': 49985, 'empty': 0, 'filtered': 0, 'duplicates': 189, 'contaminated': 0, 'train': 20000, 'val': 2000} -> /scratch/yassin/nanochat/data/codeparrot (fingerprint 922c3db88609)
+=== sft source 'gsm8k': {'registry': 'gsm8k'}
+Downloading https://huggingface.co/api/datasets/openai/gsm8k/parquet/main/train/0.parquet ...
+[gsm8k] part 1/1: 7,473 unique documents, 0 contaminated
+[gsm8k] built: {'raw': 7473, 'empty': 0, 'filtered': 0, 'duplicates': 0, 'contaminated': 0, 'train': 7100, 'val': 373} -> /scratch/yassin/nanochat/data/sft/gsm8k (fingerprint 041b5f20507a)
+=== sft source 'mbpp': {'registry': 'mbpp'}
+Downloading https://huggingface.co/api/datasets/google-research-datasets/mbpp/parquet/full/train/0.parquet ...
+Downloading https://huggingface.co/api/datasets/google-research-datasets/mbpp/parquet/full/prompt/0.parquet ...
+Downloading https://huggingface.co/api/datasets/google-research-datasets/mbpp/parquet/full/validation/0.parquet ...
+[mbpp] part 1/1: 474 unique documents, 5 contaminated
+[mbpp] built: {'raw': 474, 'empty': 0, 'filtered': 0, 'duplicates': 0, 'contaminated': 5, 'train': 446, 'val': 23} -> /scratch/yassin/nanochat/data/sft/mbpp (fingerprint b141a30b4cec)
+=== sft source 'tinygsm': {'registry': 'tinygsm', 'max_docs': 5000}
+Downloading https://huggingface.co/api/datasets/TinyGSM/TinyGSM/parquet/default/train/0.parquet ...
+[tinygsm] part 1/1: 679,633 unique documents, 1 contaminated
+[tinygsm] built: {'raw': 696830, 'empty': 0, 'filtered': 0, 'duplicates': 17197, 'contaminated': 1, 'train': 5000, 'val': 500} -> /scratch/yassin/nanochat/data/sft/tinygsm (fingerprint a19e16b267e9)
+
+Summary:
+  pretrain           finemath: train 50,000 | val 2,000 | duplicates 0 | contaminated 0 | fingerprint bc6168897487
+  pretrain         codeparrot: train 20,000 | val 2,000 | duplicates 189 | contaminated 0 | fingerprint 922c3db88609
+       sft              gsm8k: train 7,100 | val 373 | duplicates 0 | contaminated 0 | fingerprint 041b5f20507a
+       sft               mbpp: train 446 | val 23 | duplicates 0 | contaminated 5 | fingerprint b141a30b4cec
+       sft            tinygsm: train 5,000 | val 500 | duplicates 17,197 | contaminated 1 | fingerprint a19e16b267e9
+2026-11-30 08:58:56,872 - rustbpe - [32m[1mINFO[0m - Processing sequences from iterator (buffer_size: 8192)
+2026-11-30 08:58:57,782 - rustbpe - [32m[1mINFO[0m - Processed 12208 sequences total, 237504 unique
+2026-11-30 08:58:57,791 - rustbpe - [32m[1mINFO[0m - Starting BPE training: 7927 merges to compute
+2026-11-30 08:58:57,791 - rustbpe - [32m[1mINFO[0m - Computing initial pair counts from 237504 unique sequences
+2026-11-30 08:58:57,916 - rustbpe - [32m[1mINFO[0m - Building heap with 13089 unique pairs
+2026-11-30 08:58:57,917 - rustbpe - [32m[1mINFO[0m - Starting merge loop
+2026-11-30 08:58:58,003 - rustbpe - [32m[1mINFO[0m - Progress: [1m1%[0m (80/7927 merges) - Last merge: (117, 108) -> 335 (frequency: 78063)
+2026-11-30 08:58:58,031 - rustbpe - [32m[1mINFO[0m - Progress: [1m2%[0m (159/7927 merges) - Last merge: (326, 385) -> 414 (frequency: 35543)
+2026-11-30 08:58:58,048 - rustbpe - [32m[1mINFO[0m - Progress: [1m3%[0m (238/7927 merges) - Last merge: (32, 79) -> 493 (frequency: 22011)
+2026-11-30 08:58:58,059 - rustbpe - [32m[1mINFO[0m - Progress: [1m4%[0m (318/7927 merges) - Last merge: (99, 314) -> 573 (frequency: 15400)
+2026-11-30 08:58:58,068 - rustbpe - [32m[1mINFO[0m - Progress: [1m5%[0m (397/7927 merges) - Last merge: (49, 51) -> 652 (frequency: 12139)
+2026-11-30 08:58:58,076 - rustbpe - [32m[1mINFO[0m - Progress: [1m6%[0m (476/7927 merges) - Last merge: (274, 334) -> 731 (frequency: 10092)
+2026-11-30 08:58:58,083 - rustbpe - [32m[1mINFO[0m - Progress: [1m7%[0m (555/7927 merges) - Last merge: (390, 526) -> 810 (frequency: 8405)
+2026-11-30 08:58:58,089 - rustbpe - [32m[1mINFO[0m - Progress: [1m8%[0m (635/7927 merges) - Last merge: (97, 296) -> 890 (frequency: 7278)
+2026-11-30 08:58:58,094 - rustbpe - [32m[1mINFO[0m - Progress: [1m9%[0m (714/7927 merges) - Last merge: (311, 121) -> 969 (frequency: 6182)
+2026-11-30 08:58:58,099 - rustbpe - [32m[1mINFO[0m - Progress: [1m10%[0m (793/7927 merges) - Last merge: (434, 876) -> 1048 (frequency: 5501)
+2026-11-30 08:58:58,103 - rustbpe - [32m[1mINFO[0m - Progress: [1m11%[0m (872/7927 merges) - Last merge: (274, 333) -> 1127 (frequency: 4972)
+2026-11-30 08:58:58,107 - rustbpe - [32m[1mINFO[0m - Progress: [1m12%[0m (952/7927 merges) - Last merge: (273, 121) -> 1207 (frequency: 4490)
+2026-11-30 08:58:58,113 - rustbpe - [32m[1mINFO[0m - Progress: [1m13%[0m (1031/7927 merges) - Last merge: (327, 166) -> 1286 (frequency: 4116)
+2026-11-30 08:58:58,116 - rustbpe - [32m[1mINFO[0m - Progress: [1m14%[0m (1110/7927 merges) - Last merge: (312, 487) -> 1365 (frequency: 3705)
+2026-11-30 08:58:58,118 - rustbpe - [32m[1mINFO[0m - Progress: [1m15%[0m (1190/7927 merges) - Last merge: (505, 279) -> 1445 (frequency: 3386)
+2026-11-30 08:58:58,122 - rustbpe - [32m[1mINFO[0m - Progress: [1m16%[0m (1269/7927 merges) - Last merge: (276, 436) -> 1524 (frequency: 3134)
+2026-11-30 08:58:58,124 - rustbpe - [32m[1mINFO[0m - Progress: [1m17%[0m (1348/7927 merges) - Last merge: (1096, 121) -> 1603 (frequency: 2934)
+2026-11-30 08:58:58,126 - rustbpe - [32m[1mINFO[0m - Progress: [1m18%[0m (1427/7927 merges) - Last merge: (550, 97) -> 1682 (frequency: 2707)
+2026-11-30 08:58:58,129 - rustbpe - [32m[1mINFO[0m - Progress: [1m19%[0m (1507/7927 merges) - Last merge: (480, 509) -> 1762 (frequency: 2494)
+2026-11-30 08:58:58,131 - rustbpe - [32m[1mINFO[0m - Progress: [1m20%[0m (1586/7927 merges) - Last merge: (305, 262) -> 1841 (frequency: 2360)
+2026-11-30 08:58:58,134 - rustbpe - [32m[1mINFO[0m - Progress: [1m21%[0m (1665/7927 merges) - Last merge: (590, 45) -> 1920 (frequency: 2238)
+2026-11-30 08:58:58,136 - rustbpe - [32m[1mINFO[0m - Progress: [1m22%[0m (1744/7927 merges) - Last merge: (114, 326) -> 1999 (frequency: 2128)
+2026-11-30 08:58:58,139 - rustbpe - [32m[1mINFO[0m - Progress: [1m23%[0m (1824/7927 merges) - Last merge: (56, 53) -> 2079 (frequency: 1995)
+2026-11-30 08:58:58,142 - rustbpe - [32m[1mINFO[0m - Progress: [1m24%[0m (1903/7927 merges) - Last merge: (263, 110) -> 2158 (frequency: 1905)
+2026-11-30 08:58:58,145 - rustbpe - [32m[1mINFO[0m - Progress: [1m25%[0m (1982/7927 merges) - Last merge: (67, 108) -> 2237 (frequency: 1825)
+2026-11-30 08:58:58,149 - rustbpe - [32m[1mINFO[0m - Progress: [1m26%[0m (2062/7927 merges) - Last merge: (867, 880) -> 2317 (frequency: 1735)
+2026-11-30 08:58:58,151 - rustbpe - [32m[1mINFO[0m - Progress: [1m27%[0m (2141/7927 merges) - Last merge: (1349, 128) -> 2396 (frequency: 1648)
+2026-11-30 08:58:58,153 - rustbpe - [32m[1mINFO[0m - Progress: [1m28%[0m (2220/7927 merges) - Last merge: (86, 1254) -> 2475 (frequency: 1575)
+2026-11-30 08:58:58,154 - rustbpe - [32m[1mINFO[0m - Progress: [1m29%[0m (2299/7927 merges) - Last merge: (107, 675) -> 2554 (frequency: 1497)
+2026-11-30 08:58:58,156 - rustbpe - [32m[1mINFO[0m - Progress: [1m30%[0m (2379/7927 merges) - Last merge: (1206, 121) -> 2634 (frequency: 1421)
+2026-11-30 08:58:58,158 - rustbpe - [32m[1mINFO[0m - Progress: [1m31%[0m (2458/7927 merges) - Last merge: (73, 68) -> 2713 (frequency: 1350)
+2026-11-30 08:58:58,159 - rustbpe - [32m[1mINFO[0m - Progress: [1m32%[0m (2537/7927 merges) - Last merge: (326, 638) -> 2792 (frequency: 1289)
+2026-11-30 08:58:58,161 - rustbpe - [32m[1mINFO[0m - Progress: [1m33%[0m (2616/7927 merges) - Last merge: (272, 110) -> 2871 (frequency: 1240)
+2026-11-30 08:58:58,163 - rustbpe - [32m[1mINFO[0m - Progress: [1m34%[0m (2696/7927 merges) - Last merge: (1796, 121) -> 2951 (frequency: 1195)
+2026-11-30 08:58:58,165 - rustbpe - [32m[1mINFO[0m - Progress: [1m35%[0m (2775/7927 merges) - Last merge: (417, 889) -> 3030 (frequency: 1137)
+2026-11-30 08:58:58,166 - rustbpe - [32m[1mINFO[0m - Progress: [1m36%[0m (2854/7927 merges) - Last merge: (464, 115) -> 3109 (frequency: 1097)
+2026-11-30 08:58:58,168 - rustbpe - [32m[1mINFO[0m - Progress: [1m37%[0m (2933/7927 merges) - Last merge: (123, 40) -> 3188 (frequency: 1049)
+2026-11-30 08:58:58,170 - rustbpe - [32m[1mINFO[0m - Progress: [1m38%[0m (3013/7927 merges) - Last merge: (1169, 337) -> 3268 (frequency: 1013)
+2026-11-30 08:58:58,172 - rustbpe - [32m[1mINFO[0m - Progress: [1m39%[0m (3092/7927 merges) - Last merge: (345, 102) -> 3347 (frequency: 974)
+2026-11-30 08:58:58,173 - rustbpe - [32m[1mINFO[0m - Progress: [1m40%[0m (3171/7927 merges) - Last merge: (1915, 881) -> 3426 (frequency: 948)
+2026-11-30 08:58:58,175 - rustbpe - [32m[1mINFO[0m - Progress: [1m41%[0m (3251/7927 merges) - Last merge: (1705, 299) -> 3506 (frequency: 914)
+2026-11-30 08:58:58,177 - rustbpe - [32m[1mINFO[0m - Progress: [1m42%[0m (3330/7927 merges) - Last merge: (591, 2707) -> 3585 (frequency: 885)
+2026-11-30 08:58:58,178 - rustbpe - [32m[1mINFO[0m - Progress: [1m43%[0m (3409/7927 merges) - Last merge: (391, 266) -> 3664 (frequency: 855)
+2026-11-30 08:58:58,180 - rustbpe - [32m[1mINFO[0m - Progress: [1m44%[0m (3488/7927 merges) - Last merge: (501, 265) -> 3743 (frequency: 830)
+2026-11-30 08:58:58,182 - rustbpe - [32m[1mINFO[0m - Progress: [1m45%[0m (3568/7927 merges) - Last merge: (67, 545) -> 3823 (frequency: 800)
+2026-11-30 08:58:58,184 - rustbpe - [32m[1mINFO[0m - Progress: [1m46%[0m (3647/7927 merges) - Last merge: (589, 2196) -> 3902 (frequency: 774)
+2026-11-30 08:58:58,186 - rustbpe - [32m[1mINFO[0m - Progress: [1m47%[0m (3726/7927 merges) - Last merge: (1048, 115) -> 3981 (frequency: 753)
+2026-11-30 08:58:58,188 - rustbpe - [32m[1mINFO[0m - Progress: [1m48%[0m (3805/7927 merges) - Last merge: (322, 279) -> 4060 (frequency: 730)
+2026-11-30 08:58:58,189 - rustbpe - [32m[1mINFO[0m - Progress: [1m49%[0m (3885/7927 merges) - Last merge: (92, 722) -> 4140 (frequency: 709)
+2026-11-30 08:58:58,190 - rustbpe - [32m[1mINFO[0m - Progress: [1m50%[0m (3964/7927 merges) - Last merge: (524, 292) -> 4219 (frequency: 688)
+2026-11-30 08:58:58,191 - rustbpe - [32m[1mINFO[0m - Progress: [1m51%[0m (4043/7927 merges) - Last merge: (32, 3984) -> 4298 (frequency: 668)
+2026-11-30 08:58:58,192 - rustbpe - [32m[1mINFO[0m - Progress: [1m52%[0m (4123/7927 merges) - Last merge: (515, 97) -> 4378 (frequency: 648)
+2026-11-30 08:58:58,193 - rustbpe - [32m[1mINFO[0m - Progress: [1m53%[0m (4202/7927 merges) - Last merge: (272, 680) -> 4457 (frequency: 625)
+2026-11-30 08:58:58,194 - rustbpe - [32m[1mINFO[0m - Progress: [1m54%[0m (4281/7927 merges) - Last merge: (76, 613) -> 4536 (frequency: 606)
+2026-11-30 08:58:58,196 - rustbpe - [32m[1mINFO[0m - Progress: [1m55%[0m (4360/7927 merges) - Last merge: (343, 669) -> 4615 (frequency: 590)
+2026-11-30 08:58:58,197 - rustbpe - [32m[1mINFO[0m - Progress: [1m56%[0m (4440/7927 merges) - Last merge: (307, 270) -> 4695 (frequency: 577)
+2026-11-30 08:58:58,198 - rustbpe - [32m[1mINFO[0m - Progress: [1m57%[0m (4519/7927 merges) - Last merge: (277, 712) -> 4774 (frequency: 563)
+2026-11-30 08:58:58,199 - rustbpe - [32m[1mINFO[0m - Progress: [1m58%[0m (4598/7927 merges) - Last merge: (331, 279) -> 4853 (frequency: 550)
+2026-11-30 08:58:58,200 - rustbpe - [32m[1mINFO[0m - Progress: [1m59%[0m (4677/7927 merges) - Last merge: (84, 533) -> 4932 (frequency: 536)
+2026-11-30 08:58:58,201 - rustbpe - [32m[1mINFO[0m - Progress: [1m60%[0m (4757/7927 merges) - Last merge: (1811, 4697) -> 5012 (frequency: 522)
+2026-11-30 08:58:58,203 - rustbpe - [32m[1mINFO[0m - Progress: [1m61%[0m (4836/7927 merges) - Last merge: (95, 1672) -> 5091 (frequency: 509)
+2026-11-30 08:58:58,204 - rustbpe - [32m[1mINFO[0m - Progress: [1m62%[0m (4915/7927 merges) - Last merge: (1409, 842) -> 5170 (frequency: 496)
+2026-11-30 08:58:58,205 - rustbpe - [32m[1mINFO[0m - Progress: [1m63%[0m (4995/7927 merges) - Last merge: (306, 118) -> 5250 (frequency: 486)
+2026-11-30 08:58:58,207 - rustbpe - [32m[1mINFO[0m - Progress: [1m64%[0m (5074/7927 merges) - Last merge: (66, 326) -> 5329 (frequency: 472)
+2026-11-30 08:58:58,208 - rustbpe - [32m[1mINFO[0m - Progress: [1m65%[0m (5153/7927 merges) - Last merge: (412, 104) -> 5408 (frequency: 459)
+2026-11-30 08:58:58,209 - rustbpe - [32m[1mINFO[0m - Progress: [1m66%[0m (5232/7927 merges) - Last merge: (3067, 115) -> 5487 (frequency: 449)
+2026-11-30 08:58:58,210 - rustbpe - [32m[1mINFO[0m - Progress: [1m67%[0m (5312/7927 merges) - Last merge: (390, 1156) -> 5567 (frequency: 439)
+2026-11-30 08:58:58,211 - rustbpe - [32m[1mINFO[0m - Progress: [1m68%[0m (5391/7927 merges) - Last merge: (4255, 266) -> 5646 (frequency: 430)
+2026-11-30 08:58:58,212 - rustbpe - [32m[1mINFO[0m - Progress: [1m69%[0m (5470/7927 merges) - Last merge: (1232, 115) -> 5725 (frequency: 420)
+2026-11-30 08:58:58,213 - rustbpe - [32m[1mINFO[0m - Progress: [1m70%[0m (5549/7927 merges) - Last merge: (4270, 357) -> 5804 (frequency: 409)
+2026-11-30 08:58:58,214 - rustbpe - [32m[1mINFO[0m - Progress: [1m71%[0m (5629/7927 merges) - Last merge: (5833, 1419) -> 5884 (frequency: 401)
+2026-11-30 08:58:58,215 - rustbpe - [32m[1mINFO[0m - Progress: [1m72%[0m (5708/7927 merges) - Last merge: (1274, 292) -> 5963 (frequency: 392)
+2026-11-30 08:58:58,215 - rustbpe - [32m[1mINFO[0m - Progress: [1m73%[0m (5787/7927 merges) - Last merge: (1547, 2551) -> 6042 (frequency: 384)
+2026-11-30 08:58:58,216 - rustbpe - [32m[1mINFO[0m - Progress: [1m74%[0m (5866/7927 merges) - Last merge: (559, 266) -> 6121 (frequency: 376)
+2026-11-30 08:58:58,218 - rustbpe - [32m[1mINFO[0m - Progress: [1m75%[0m (5946/7927 merges) - Last merge: (538, 4472) -> 6201 (frequency: 370)
+2026-11-30 08:58:58,219 - rustbpe - [32m[1mINFO[0m - Progress: [1m76%[0m (6025/7927 merges) - Last merge: (338, 266) -> 6280 (frequency: 362)
+2026-11-30 08:58:58,220 - rustbpe - [32m[1mINFO[0m - Progress: [1m77%[0m (6104/7927 merges) - Last merge: (630, 101) -> 6359 (frequency: 355)
+2026-11-30 08:58:58,221 - rustbpe - [32m[1mINFO[0m - Progress: [1m78%[0m (6184/7927 merges) - Last merge: (2395, 2395) -> 6439 (frequency: 349)
+2026-11-30 08:58:58,222 - rustbpe - [32m[1mINFO[0m - Progress: [1m79%[0m (6263/7927 merges) - Last merge: (95, 827) -> 6518 (frequency: 343)
+2026-11-30 08:58:58,223 - rustbpe - [32m[1mINFO[0m - Progress: [1m80%[0m (6342/7927 merges) - Last merge: (60, 60) -> 6597 (frequency: 337)
+2026-11-30 08:58:58,224 - rustbpe - [32m[1mINFO[0m - Progress: [1m81%[0m (6421/7927 merges) - Last merge: (6493, 5012) -> 6676 (frequency: 331)
+2026-11-30 08:58:58,225 - rustbpe - [32m[1mINFO[0m - Progress: [1m82%[0m (6501/7927 merges) - Last merge: (525, 34) -> 6756 (frequency: 325)
+2026-11-30 08:58:58,225 - rustbpe - [32m[1mINFO[0m - Progress: [1m83%[0m (6580/7927 merges) - Last merge: (46, 328) -> 6835 (frequency: 317)
+2026-11-30 08:58:58,227 - rustbpe - [32m[1mINFO[0m - Progress: [1m84%[0m (6659/7927 merges) - Last merge: (347, 105) -> 6914 (frequency: 311)
+2026-11-30 08:58:58,228 - rustbpe - [32m[1mINFO[0m - Progress: [1m85%[0m (6738/7927 merges) - Last merge: (206, 148) -> 6993 (frequency: 305)
+2026-11-30 08:58:58,229 - rustbpe - [32m[1mINFO[0m - Progress: [1m86%[0m (6818/7927 merges) - Last merge: (1140, 1905) -> 7073 (frequency: 300)
+2026-11-30 08:58:58,229 - rustbpe - [32m[1mINFO[0m - Progress: [1m87%[0m (6897/7927 merges) - Last merge: (501, 471) -> 7152 (frequency: 295)
+2026-11-30 08:58:58,230 - rustbpe - [32m[1mINFO[0m - Progress: [1m88%[0m (6976/7927 merges) - Last merge: (2907, 2556) -> 7231 (frequency: 291)
+2026-11-30 08:58:58,232 - rustbpe - [32m[1mINFO[0m - Progress: [1m89%[0m (7056/7927 merges) - Last merge: (3687, 292) -> 7311 (frequency: 286)
+2026-11-30 08:58:58,233 - rustbpe - [32m[1mINFO[0m - Progress: [1m90%[0m (7135/7927 merges) - Last merge: (95, 575) -> 7390 (frequency: 280)
+2026-11-30 08:58:58,234 - rustbpe - [32m[1mINFO[0m - Progress: [1m91%[0m (7214/7927 merges) - Last merge: (1824, 2276) -> 7469 (frequency: 276)
+2026-11-30 08:58:58,235 - rustbpe - [32m[1mINFO[0m - Progress: [1m92%[0m (7293/7927 merges) - Last merge: (867, 3891) -> 7548 (frequency: 271)
+2026-11-30 08:58:58,239 - rustbpe - [32m[1mINFO[0m - Progress: [1m93%[0m (7373/7927 merges) - Last merge: (379, 1540) -> 7628 (frequency: 267)
+2026-11-30 08:58:58,240 - rustbpe - [32m[1mINFO[0m - Progress: [1m94%[0m (7452/7927 merges) - Last merge: (1483, 3868) -> 7707 (frequency: 263)
+2026-11-30 08:58:58,243 - rustbpe - [32m[1mINFO[0m - Progress: [1m95%[0m (7531/7927 merges) - Last merge: (115, 783) -> 7786 (frequency: 258)
+2026-11-30 08:58:58,244 - rustbpe - [32m[1mINFO[0m - Progress: [1m96%[0m (7610/7927 merges) - Last merge: (465, 98) -> 7865 (frequency: 254)
+2026-11-30 08:58:58,245 - rustbpe - [32m[1mINFO[0m - Progress: [1m97%[0m (7690/7927 merges) - Last merge: (420, 114) -> 7945 (frequency: 250)
+2026-11-30 08:58:58,246 - rustbpe - [32m[1mINFO[0m - Progress: [1m98%[0m (7769/7927 merges) - Last merge: (5286, 6716) -> 8024 (frequency: 247)
+2026-11-30 08:58:58,248 - rustbpe - [32m[1mINFO[0m - Progress: [1m99%[0m (7848/7927 merges) - Last merge: (310, 2228) -> 8103 (frequency: 243)
+2026-11-30 08:58:58,249 - rustbpe - [32m[1mINFO[0m - Progress: [1m100%[0m (7927/7927 merges) - Last merge: (1267, 1558) -> 8182 (frequency: 240)
+2026-11-30 08:58:58,249 - rustbpe - [32m[1mINFO[0m - Finished training: 7927 merges completed
+mixture: finemath=0.800, codeparrot=0.200
+max_chars: 50,000,000
+doc_cap: 10,000
+vocab_size: 8,192
+Training time: 1.42s
+Saved tokenizer encoding to /scratch/yassin/nanochat/tokenizer/tokenizer.pkl
+Saved token_bytes to /scratch/yassin/nanochat/tokenizer/token_bytes.pt
+               measured    estimated rel. error
+train        1.8522e+10   1.8522e+10      0.00%
+prefill      6.1741e+09   6.0404e+09     -2.17%
+decode       2.3597e+07   2.3597e+07      0.00%
+OK: estimates match the measured FLOPs
+2026-11-30 08:59:21,896 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+
+                                                       █████                █████
+                                                      ░░███                ░░███
+     ████████    ██████   ████████    ██████   ██████  ░███████    ██████  ███████
+    ░░███░░███  ░░░░░███ ░░███░░███  ███░░███ ███░░███ ░███░░███  ░░░░░███░░░███░
+     ░███ ░███   ███████  ░███ ░███ ░███ ░███░███ ░░░  ░███ ░███   ███████  ░███
+     ░███ ░███  ███░░███  ░███ ░███ ░███ ░███░███  ███ ░███ ░███  ███░░███  ░███ ███
+     ████ █████░░████████ ████ █████░░██████ ░░██████  ████ █████░░███████  ░░█████
+    ░░░░ ░░░░░  ░░░░░░░░ ░░░░ ░░░░░  ░░░░░░   ░░░░░░  ░░░░ ░░░░░  ░░░░░░░░   ░░░░░
+    
+Autodetected device type: cuda
+GPU: NVIDIA L40S | Peak FLOPS (BF16): 3.62e+14
+COMPUTE_DTYPE: torch.bfloat16 (auto-detected: CUDA SM 89 (bf16 supported))
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+WARNING: Flash Attention 3 not available, using PyTorch SDPA fallback
+WARNING: Training will be less efficient without FA3
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Vocab size: 8,192
+Model config:
+{
+  "sequence_len": 256,
+  "vocab_size": 8192,
+  "n_layer": 4,
+  "n_head": 4,
+  "n_kv_head": 4,
+  "n_embd": 256,
+  "window_pattern": "L"
+}
+Parameter counts:
+wte                     : 2,097,152
+value_embeds            : 4,194,304
+lm_head                 : 2,097,152
+transformer_matrices    : 3,145,824
+scalars                 : 34
+total                   : 11,534,466
+Estimated FLOPs per token: 3.460373e+07
+Scaling LRs by 0.0884 for batch size 4,096 (reference: 524,288)
+Scaling weight decay from 0.280000 to 0.430624 for depth 4
+Scaling the LR for the AdamW parameters ∝1/√(256/768) = 1.732051
+Data mixture (token proportions): finemath=0.800, codeparrot=0.200
+Number of iterations: 100 steps of 16 sequences x 256 tokens
+Total number of training tokens: 409,600
+Tokens : Scaling params ratio: 0.08
+Total training FLOPs estimate: 1.417369e+13
+Compute budget: this run 0.0% of B=3.0e+18, parent checkpoint(s) 0.0%
+Tokens / micro-batch / rank: 8 x 256 = 2,048
+Tokens / micro-batch: 2,048
+Total batch size 4,096 => gradient accumulation steps: 2
+Step 00000 | Validation bpb: 4.249159
+step 00000/00100 (0.00%) | loss: 9.010685 | lrm: 0.03 | dt: 16728.87ms | tok/sec: 244 | bf16_mfu: 0.00 | epoch: finemath=1 codeparrot=1 | total time: 0.00m
+step 00001/00100 (1.00%) | loss: 9.009602 | lrm: 0.05 | dt: 16.35ms | tok/sec: 250,541 | bf16_mfu: 2.39 | epoch: finemath=1 codeparrot=1 | total time: 0.00m
+step 00002/00100 (2.00%) | loss: 9.008679 | lrm: 0.07 | dt: 12.26ms | tok/sec: 334,024 | bf16_mfu: 3.19 | epoch: finemath=1 codeparrot=1 | total time: 0.00m
+step 00003/00100 (3.00%) | loss: 9.007175 | lrm: 0.10 | dt: 11.97ms | tok/sec: 342,092 | bf16_mfu: 3.27 | epoch: finemath=1 codeparrot=1 | total time: 0.00m
+step 00004/00100 (4.00%) | loss: 9.006043 | lrm: 0.12 | dt: 11.66ms | tok/sec: 351,175 | bf16_mfu: 3.36 | epoch: finemath=1 codeparrot=1 | total time: 0.00m
+step 00005/00100 (5.00%) | loss: 9.003737 | lrm: 0.15 | dt: 11.83ms | tok/sec: 346,284 | bf16_mfu: 3.31 | epoch: finemath=1 codeparrot=1 | total time: 0.00m
+step 00006/00100 (6.00%) | loss: 9.001383 | lrm: 0.17 | dt: 48.82ms | tok/sec: 83,907 | bf16_mfu: 0.80 | epoch: finemath=1 codeparrot=1 | total time: 0.00m
+step 00007/00100 (7.00%) | loss: 8.998835 | lrm: 0.20 | dt: 12.28ms | tok/sec: 333,492 | bf16_mfu: 3.19 | epoch: finemath=1 codeparrot=1 | total time: 0.00m
+step 00008/00100 (8.00%) | loss: 8.994395 | lrm: 0.23 | dt: 12.00ms | tok/sec: 341,215 | bf16_mfu: 3.26 | epoch: finemath=1 codeparrot=1 | total time: 0.00m
+step 00009/00100 (9.00%) | loss: 8.989044 | lrm: 0.25 | dt: 11.76ms | tok/sec: 348,214 | bf16_mfu: 3.33 | epoch: finemath=1 codeparrot=1 | total time: 0.00m
+step 00010/00100 (10.00%) | loss: 8.985862 | lrm: 0.28 | dt: 11.74ms | tok/sec: 348,822 | bf16_mfu: 3.33 | epoch: finemath=1 codeparrot=1 | total time: 0.00m
+step 00011/00100 (11.00%) | loss: 8.979825 | lrm: 0.30 | dt: 11.70ms | tok/sec: 350,116 | bf16_mfu: 3.35 | epoch: finemath=1 codeparrot=1 | total time: 0.00m | eta: 0.0m
+step 00012/00100 (12.00%) | loss: 8.974139 | lrm: 0.33 | dt: 11.93ms | tok/sec: 343,350 | bf16_mfu: 3.28 | epoch: finemath=1 codeparrot=1 | total time: 0.00m | eta: 0.0m
+step 00013/00100 (13.00%) | loss: 8.965911 | lrm: 0.35 | dt: 11.82ms | tok/sec: 346,452 | bf16_mfu: 3.31 | epoch: finemath=1 codeparrot=1 | total time: 0.00m | eta: 0.0m
+step 00014/00100 (14.00%) | loss: 8.955917 | lrm: 0.38 | dt: 26.12ms | tok/sec: 156,803 | bf16_mfu: 1.50 | epoch: finemath=1 codeparrot=1 | total time: 0.00m | eta: 0.0m
+step 00015/00100 (15.00%) | loss: 8.944068 | lrm: 0.40 | dt: 11.84ms | tok/sec: 346,040 | bf16_mfu: 3.31 | epoch: finemath=1 codeparrot=1 | total time: 0.00m | eta: 0.0m
+step 00016/00100 (16.00%) | loss: 8.931479 | lrm: 0.42 | dt: 11.94ms | tok/sec: 342,938 | bf16_mfu: 3.28 | epoch: finemath=1 codeparrot=1 | total time: 0.00m | eta: 0.0m
+step 00017/00100 (17.00%) | loss: 8.917305 | lrm: 0.45 | dt: 11.90ms | tok/sec: 344,099 | bf16_mfu: 3.29 | epoch: finemath=1 codeparrot=1 | total time: 0.00m | eta: 0.0m
+step 00018/00100 (18.00%) | loss: 8.884473 | lrm: 0.47 | dt: 11.91ms | tok/sec: 343,893 | bf16_mfu: 3.29 | epoch: finemath=1 codeparrot=1 | total time: 0.00m | eta: 0.0m
+step 00019/00100 (19.00%) | loss: 8.923646 | lrm: 0.50 | dt: 11.89ms | tok/sec: 344,499 | bf16_mfu: 3.29 | epoch: finemath=1 codeparrot=1 | total time: 0.00m | eta: 0.0m
+step 00020/00100 (20.00%) | loss: 8.970616 | lrm: 0.53 | dt: 11.84ms | tok/sec: 345,831 | bf16_mfu: 3.31 | epoch: finemath=1 codeparrot=1 | total time: 0.00m | eta: 0.0m
+step 00021/00100 (21.00%) | loss: 9.008927 | lrm: 0.55 | dt: 11.82ms | tok/sec: 346,619 | bf16_mfu: 3.31 | epoch: finemath=1 codeparrot=1 | total time: 0.00m | eta: 0.0m
+step 00022/00100 (22.00%) | loss: 9.029758 | lrm: 0.57 | dt: 71.54ms | tok/sec: 57,254 | bf16_mfu: 0.55 | epoch: finemath=1 codeparrot=1 | total time: 0.00m | eta: 0.0m
+step 00023/00100 (23.00%) | loss: 9.043578 | lrm: 0.60 | dt: 12.13ms | tok/sec: 337,807 | bf16_mfu: 3.23 | epoch: finemath=1 codeparrot=1 | total time: 0.00m | eta: 0.0m
+step 00024/00100 (24.00%) | loss: 9.072095 | lrm: 0.62 | dt: 12.08ms | tok/sec: 339,147 | bf16_mfu: 3.24 | epoch: finemath=1 codeparrot=1 | total time: 0.00m | eta: 0.0m
+step 00025/00100 (25.00%) | loss: 9.089202 | lrm: 0.65 | dt: 11.92ms | tok/sec: 343,549 | bf16_mfu: 3.28 | epoch: finemath=1 codeparrot=1 | total time: 0.00m | eta: 0.0m
+step 00026/00100 (26.00%) | loss: 9.098314 | lrm: 0.68 | dt: 11.94ms | tok/sec: 343,027 | bf16_mfu: 3.28 | epoch: finemath=1 codeparrot=1 | total time: 0.00m | eta: 0.0m
+step 00027/00100 (27.00%) | loss: 9.102236 | lrm: 0.70 | dt: 11.92ms | tok/sec: 343,624 | bf16_mfu: 3.28 | epoch: finemath=1 codeparrot=1 | total time: 0.00m | eta: 0.0m
+step 00028/00100 (28.00%) | loss: 9.102286 | lrm: 0.72 | dt: 11.87ms | tok/sec: 345,025 | bf16_mfu: 3.30 | epoch: finemath=1 codeparrot=1 | total time: 0.00m | eta: 0.0m
+step 00029/00100 (29.00%) | loss: 9.096733 | lrm: 0.75 | dt: 11.81ms | tok/sec: 346,864 | bf16_mfu: 3.32 | epoch: finemath=1 codeparrot=1 | total time: 0.00m | eta: 0.0m
+step 00030/00100 (30.00%) | loss: 9.100273 | lrm: 0.78 | dt: 28.60ms | tok/sec: 143,193 | bf16_mfu: 1.37 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00031/00100 (31.00%) | loss: 9.095153 | lrm: 0.80 | dt: 11.97ms | tok/sec: 342,255 | bf16_mfu: 3.27 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00032/00100 (32.00%) | loss: 9.085942 | lrm: 0.82 | dt: 12.08ms | tok/sec: 339,074 | bf16_mfu: 3.24 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00033/00100 (33.00%) | loss: 9.070628 | lrm: 0.85 | dt: 11.95ms | tok/sec: 342,631 | bf16_mfu: 3.28 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00034/00100 (34.00%) | loss: 9.056392 | lrm: 0.88 | dt: 11.89ms | tok/sec: 344,493 | bf16_mfu: 3.29 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00035/00100 (35.00%) | loss: 9.039833 | lrm: 0.90 | dt: 11.86ms | tok/sec: 345,254 | bf16_mfu: 3.30 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00036/00100 (36.00%) | loss: 9.017563 | lrm: 0.93 | dt: 11.86ms | tok/sec: 345,289 | bf16_mfu: 3.30 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00037/00100 (37.00%) | loss: 8.990930 | lrm: 0.95 | dt: 27.53ms | tok/sec: 148,807 | bf16_mfu: 1.42 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00038/00100 (38.00%) | loss: 8.960929 | lrm: 0.97 | dt: 12.22ms | tok/sec: 335,184 | bf16_mfu: 3.20 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00039/00100 (39.00%) | loss: 8.918976 | lrm: 1.00 | dt: 12.00ms | tok/sec: 341,425 | bf16_mfu: 3.26 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00040/00100 (40.00%) | loss: 8.871529 | lrm: 0.93 | dt: 11.99ms | tok/sec: 341,527 | bf16_mfu: 3.26 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00041/00100 (41.00%) | loss: 8.809529 | lrm: 0.91 | dt: 11.97ms | tok/sec: 342,133 | bf16_mfu: 3.27 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00042/00100 (42.00%) | loss: 8.744916 | lrm: 0.90 | dt: 12.00ms | tok/sec: 341,466 | bf16_mfu: 3.26 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00043/00100 (43.00%) | loss: 8.685286 | lrm: 0.88 | dt: 11.88ms | tok/sec: 344,728 | bf16_mfu: 3.30 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00044/00100 (44.00%) | loss: 8.587373 | lrm: 0.87 | dt: 11.80ms | tok/sec: 347,026 | bf16_mfu: 3.32 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00045/00100 (45.00%) | loss: 8.495380 | lrm: 0.85 | dt: 27.32ms | tok/sec: 149,924 | bf16_mfu: 1.43 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00046/00100 (46.00%) | loss: 8.352795 | lrm: 0.84 | dt: 12.13ms | tok/sec: 337,694 | bf16_mfu: 3.23 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00047/00100 (47.00%) | loss: 8.243054 | lrm: 0.82 | dt: 11.98ms | tok/sec: 341,792 | bf16_mfu: 3.27 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00048/00100 (48.00%) | loss: 8.118069 | lrm: 0.81 | dt: 11.98ms | tok/sec: 341,955 | bf16_mfu: 3.27 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00049/00100 (49.00%) | loss: 8.012192 | lrm: 0.80 | dt: 11.91ms | tok/sec: 343,934 | bf16_mfu: 3.29 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+Step 00050 | Validation bpb: 3.287128
+step 00050/00100 (50.00%) | loss: 7.936260 | lrm: 0.78 | dt: 13.28ms | tok/sec: 308,341 | bf16_mfu: 2.95 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00051/00100 (51.00%) | loss: 7.886145 | lrm: 0.77 | dt: 11.97ms | tok/sec: 342,058 | bf16_mfu: 3.27 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00052/00100 (52.00%) | loss: 7.797572 | lrm: 0.75 | dt: 11.90ms | tok/sec: 344,216 | bf16_mfu: 3.29 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00053/00100 (53.00%) | loss: 7.725532 | lrm: 0.74 | dt: 31.74ms | tok/sec: 129,038 | bf16_mfu: 1.23 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00054/00100 (54.00%) | loss: 7.633406 | lrm: 0.72 | dt: 12.13ms | tok/sec: 337,681 | bf16_mfu: 3.23 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00055/00100 (55.00%) | loss: 7.546177 | lrm: 0.71 | dt: 12.10ms | tok/sec: 338,559 | bf16_mfu: 3.24 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00056/00100 (56.00%) | loss: 7.456574 | lrm: 0.69 | dt: 12.07ms | tok/sec: 339,449 | bf16_mfu: 3.24 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00057/00100 (57.00%) | loss: 7.408191 | lrm: 0.68 | dt: 11.89ms | tok/sec: 344,451 | bf16_mfu: 3.29 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00058/00100 (58.00%) | loss: 7.361205 | lrm: 0.66 | dt: 12.01ms | tok/sec: 341,147 | bf16_mfu: 3.26 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00059/00100 (59.00%) | loss: 7.306451 | lrm: 0.65 | dt: 11.93ms | tok/sec: 343,206 | bf16_mfu: 3.28 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00060/00100 (60.00%) | loss: 7.255943 | lrm: 0.63 | dt: 40.81ms | tok/sec: 100,374 | bf16_mfu: 0.96 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00061/00100 (61.00%) | loss: 7.185266 | lrm: 0.62 | dt: 12.61ms | tok/sec: 324,767 | bf16_mfu: 3.10 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00062/00100 (62.00%) | loss: 7.109647 | lrm: 0.61 | dt: 12.07ms | tok/sec: 339,362 | bf16_mfu: 3.24 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00063/00100 (63.00%) | loss: 7.050328 | lrm: 0.59 | dt: 11.99ms | tok/sec: 341,568 | bf16_mfu: 3.27 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00064/00100 (64.00%) | loss: 7.011442 | lrm: 0.58 | dt: 12.01ms | tok/sec: 340,938 | bf16_mfu: 3.26 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00065/00100 (65.00%) | loss: 7.010423 | lrm: 0.56 | dt: 11.95ms | tok/sec: 342,706 | bf16_mfu: 3.28 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00066/00100 (66.00%) | loss: 7.014253 | lrm: 0.55 | dt: 11.95ms | tok/sec: 342,679 | bf16_mfu: 3.28 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00067/00100 (67.00%) | loss: 6.998812 | lrm: 0.53 | dt: 11.92ms | tok/sec: 343,618 | bf16_mfu: 3.28 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00068/00100 (68.00%) | loss: 6.971290 | lrm: 0.52 | dt: 29.74ms | tok/sec: 137,739 | bf16_mfu: 1.32 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00069/00100 (69.00%) | loss: 6.932218 | lrm: 0.50 | dt: 12.06ms | tok/sec: 339,549 | bf16_mfu: 3.25 | epoch: finemath=1 codeparrot=1 | total time: 0.01m | eta: 0.0m
+step 00070/00100 (70.00%) | loss: 6.899577 | lrm: 0.49 | dt: 12.05ms | tok/sec: 339,798 | bf16_mfu: 3.25 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00071/00100 (71.00%) | loss: 6.857267 | lrm: 0.47 | dt: 11.99ms | tok/sec: 341,588 | bf16_mfu: 3.27 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00072/00100 (72.00%) | loss: 6.858104 | lrm: 0.46 | dt: 11.99ms | tok/sec: 341,507 | bf16_mfu: 3.26 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00073/00100 (73.00%) | loss: 6.856631 | lrm: 0.44 | dt: 11.96ms | tok/sec: 342,610 | bf16_mfu: 3.28 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00074/00100 (74.00%) | loss: 6.828767 | lrm: 0.43 | dt: 11.92ms | tok/sec: 343,686 | bf16_mfu: 3.29 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00075/00100 (75.00%) | loss: 6.799455 | lrm: 0.42 | dt: 40.64ms | tok/sec: 100,778 | bf16_mfu: 0.96 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00076/00100 (76.00%) | loss: 6.732235 | lrm: 0.40 | dt: 13.36ms | tok/sec: 306,651 | bf16_mfu: 2.93 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00077/00100 (77.00%) | loss: 6.721240 | lrm: 0.39 | dt: 12.01ms | tok/sec: 341,012 | bf16_mfu: 3.26 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+2026-11-30 08:59:56,821 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved model parameters to: /scratch/yassin/nanochat/base_checkpoints/smoke/model_000100.pt
+2026-11-30 08:59:56,823 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved metadata to: /scratch/yassin/nanochat/base_checkpoints/smoke/meta_000100.json
+2026-11-30 08:59:56,863 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved optimizer state to: /scratch/yassin/nanochat/base_checkpoints/smoke/optim_000100_rank0.pt
+step 00078/00100 (78.00%) | loss: 6.704889 | lrm: 0.37 | dt: 12.02ms | tok/sec: 340,755 | bf16_mfu: 3.26 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00079/00100 (79.00%) | loss: 6.650181 | lrm: 0.36 | dt: 11.94ms | tok/sec: 343,027 | bf16_mfu: 3.28 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00080/00100 (80.00%) | loss: 6.643358 | lrm: 0.34 | dt: 11.99ms | tok/sec: 341,554 | bf16_mfu: 3.26 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00081/00100 (81.00%) | loss: 6.666680 | lrm: 0.33 | dt: 11.91ms | tok/sec: 343,996 | bf16_mfu: 3.29 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00082/00100 (82.00%) | loss: 6.682597 | lrm: 0.31 | dt: 11.91ms | tok/sec: 343,783 | bf16_mfu: 3.29 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00083/00100 (83.00%) | loss: 6.673795 | lrm: 0.30 | dt: 27.89ms | tok/sec: 146,855 | bf16_mfu: 1.40 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00084/00100 (84.00%) | loss: 6.642677 | lrm: 0.28 | dt: 12.27ms | tok/sec: 333,861 | bf16_mfu: 3.19 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00085/00100 (85.00%) | loss: 6.646291 | lrm: 0.27 | dt: 12.02ms | tok/sec: 340,748 | bf16_mfu: 3.26 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00086/00100 (86.00%) | loss: 6.633205 | lrm: 0.25 | dt: 12.05ms | tok/sec: 339,932 | bf16_mfu: 3.25 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00087/00100 (87.00%) | loss: 6.592521 | lrm: 0.24 | dt: 11.97ms | tok/sec: 342,071 | bf16_mfu: 3.27 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00088/00100 (88.00%) | loss: 6.603655 | lrm: 0.23 | dt: 12.00ms | tok/sec: 341,229 | bf16_mfu: 3.26 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00089/00100 (89.00%) | loss: 6.602569 | lrm: 0.21 | dt: 11.93ms | tok/sec: 343,343 | bf16_mfu: 3.28 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00090/00100 (90.00%) | loss: 6.613578 | lrm: 0.20 | dt: 11.92ms | tok/sec: 343,583 | bf16_mfu: 3.28 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00091/00100 (91.00%) | loss: 6.587718 | lrm: 0.18 | dt: 29.63ms | tok/sec: 138,228 | bf16_mfu: 1.32 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00092/00100 (92.00%) | loss: 6.552406 | lrm: 0.17 | dt: 12.06ms | tok/sec: 339,737 | bf16_mfu: 3.25 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00093/00100 (93.00%) | loss: 6.508478 | lrm: 0.15 | dt: 11.98ms | tok/sec: 341,894 | bf16_mfu: 3.27 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00094/00100 (94.00%) | loss: 6.497085 | lrm: 0.14 | dt: 12.04ms | tok/sec: 340,249 | bf16_mfu: 3.25 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00095/00100 (95.00%) | loss: 6.502863 | lrm: 0.12 | dt: 11.96ms | tok/sec: 342,597 | bf16_mfu: 3.27 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00096/00100 (96.00%) | loss: 6.504007 | lrm: 0.11 | dt: 11.97ms | tok/sec: 342,173 | bf16_mfu: 3.27 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00097/00100 (97.00%) | loss: 6.539126 | lrm: 0.09 | dt: 11.90ms | tok/sec: 344,210 | bf16_mfu: 3.29 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00098/00100 (98.00%) | loss: 6.529741 | lrm: 0.08 | dt: 11.93ms | tok/sec: 343,432 | bf16_mfu: 3.28 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+step 00099/00100 (99.00%) | loss: 6.495220 | lrm: 0.06 | dt: 27.88ms | tok/sec: 146,896 | bf16_mfu: 1.40 | epoch: finemath=1 codeparrot=1 | total time: 0.02m | eta: 0.0m
+Step 00100 | Validation bpb: 2.938239
+Peak memory usage: 266.73MiB
+Total training time: 0.02m
+Training FLOPs of this run: 1.417e+13 | cumulative incl. parents: 1.417e+13 (0.0% of budget)
+Minimum validation bpb: 2.938239
+2026-11-30 09:00:01,753 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-30 09:00:01,754 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/yassin/nanochat/base_checkpoints/smoke with step 100
+2026-11-30 09:00:01,894 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 256, 'vocab_size': 8192, 'n_layer': 4, 'n_head': 4, 'n_kv_head': 4, 'n_embd': 256, 'window_pattern': 'L'}
+2026-11-30 09:00:02,863 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading optimizer state from /scratch/yassin/nanochat/base_checkpoints/smoke/optim_000100_rank0.pt
+2026-11-30 09:00:16,903 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved model parameters to: /scratch/yassin/nanochat/chatsft_checkpoints/smoke/model_000040.pt
+2026-11-30 09:00:16,903 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved metadata to: /scratch/yassin/nanochat/chatsft_checkpoints/smoke/meta_000040.json
+2026-11-30 09:00:16,936 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved optimizer state to: /scratch/yassin/nanochat/chatsft_checkpoints/smoke/optim_000040_rank0.pt
+Autodetected device type: cuda
+COMPUTE_DTYPE: torch.bfloat16 (auto-detected: CUDA SM 89 (bf16 supported))
+GPU: NVIDIA L40S | Peak FLOPS (BF16): 3.62e+14
+WARNING: Flash Attention 3 not available, using PyTorch SDPA fallback. Training will be less efficient.
+Parent checkpoint training compute: 1.417e+13 FLOPs (0.0% of budget)
+Using max_seq_len=256
+Using device_batch_size=8
+Using batch_size=16
+Inherited embedding_lr=0.3 from pretrained checkpoint
+Inherited unembedding_lr=0.008 from pretrained checkpoint
+Inherited matrix_lr=0.02 from pretrained checkpoint
+Tokens / micro-batch / rank: 8 x 256 = 2,048
+Tokens / micro-batch: 2,048
+Total batch size 4,096 => gradient accumulation steps: 2
+Scaling the LR for the AdamW parameters ∝1/√(256/768) = 1.732051
+Loaded optimizer state from pretrained checkpoint (momentum buffers only, LRs reset)
+Training mixture: 1,866 rows: gsm8k x0.2 (7,100 rows), mbpp x1 (446 rows)
+Held-out val mixture (for val bpb): 396 rows
+Step 00000 | Validation bpb: 3.4123
+step 00001 (3.75%) | loss: 3.361681 | lrm: 1.00 | dt: 7463.29ms | tok/sec: 548 | mfu: 0.01 | epoch: 1 | total time: 0.00m
+step 00002 (6.25%) | loss: 4.952263 | lrm: 1.00 | dt: 13.66ms | tok/sec: 299,886 | mfu: 2.87 | epoch: 1 | total time: 0.00m
+step 00003 (8.75%) | loss: 5.241509 | lrm: 1.00 | dt: 12.21ms | tok/sec: 335,328 | mfu: 3.21 | epoch: 1 | total time: 0.00m
+step 00004 (11.25%) | loss: 5.293195 | lrm: 1.00 | dt: 11.70ms | tok/sec: 350,159 | mfu: 3.35 | epoch: 1 | total time: 0.00m
+step 00005 (13.75%) | loss: 5.292944 | lrm: 1.00 | dt: 11.43ms | tok/sec: 358,481 | mfu: 3.43 | epoch: 1 | total time: 0.00m
+step 00006 (16.25%) | loss: 5.256075 | lrm: 1.00 | dt: 12.01ms | tok/sec: 340,992 | mfu: 3.26 | epoch: 1 | total time: 0.00m
+step 00007 (18.75%) | loss: 5.285421 | lrm: 1.00 | dt: 11.77ms | tok/sec: 348,017 | mfu: 3.33 | epoch: 1 | total time: 0.00m
+step 00008 (21.25%) | loss: 5.343046 | lrm: 1.00 | dt: 11.84ms | tok/sec: 345,977 | mfu: 3.31 | epoch: 1 | total time: 0.00m
+step 00009 (23.75%) | loss: 5.318308 | lrm: 1.00 | dt: 11.75ms | tok/sec: 348,447 | mfu: 3.33 | epoch: 1 | total time: 0.00m
+step 00010 (26.25%) | loss: 5.258939 | lrm: 1.00 | dt: 11.66ms | tok/sec: 351,297 | mfu: 3.36 | epoch: 1 | total time: 0.00m
+step 00011 (28.75%) | loss: 5.192726 | lrm: 1.00 | dt: 11.71ms | tok/sec: 349,881 | mfu: 3.34 | epoch: 1 | total time: 0.00m
+step 00012 (31.25%) | loss: 5.176062 | lrm: 1.00 | dt: 11.69ms | tok/sec: 350,309 | mfu: 3.35 | epoch: 1 | total time: 0.00m
+step 00013 (33.75%) | loss: 5.072548 | lrm: 1.00 | dt: 11.72ms | tok/sec: 349,397 | mfu: 3.34 | epoch: 1 | total time: 0.00m
+step 00014 (36.25%) | loss: 5.068876 | lrm: 1.00 | dt: 11.78ms | tok/sec: 347,615 | mfu: 3.32 | epoch: 1 | total time: 0.00m
+step 00015 (38.75%) | loss: 4.973510 | lrm: 1.00 | dt: 11.77ms | tok/sec: 348,115 | mfu: 3.33 | epoch: 1 | total time: 0.00m
+step 00016 (41.25%) | loss: 4.902956 | lrm: 1.00 | dt: 11.81ms | tok/sec: 346,843 | mfu: 3.32 | epoch: 1 | total time: 0.00m
+step 00017 (43.75%) | loss: 4.915134 | lrm: 1.00 | dt: 11.95ms | tok/sec: 342,863 | mfu: 3.28 | epoch: 1 | total time: 0.00m
+step 00018 (46.25%) | loss: 4.834034 | lrm: 1.00 | dt: 11.89ms | tok/sec: 344,437 | mfu: 3.29 | epoch: 1 | total time: 0.00m
+step 00019 (48.75%) | loss: 4.754832 | lrm: 1.00 | dt: 11.72ms | tok/sec: 349,425 | mfu: 3.34 | epoch: 1 | total time: 0.00m
+step 00020 (51.25%) | loss: 4.712106 | lrm: 0.98 | dt: 11.80ms | tok/sec: 346,976 | mfu: 3.32 | epoch: 1 | total time: 0.00m
+Step 00020 | Validation bpb: 2.5617
+step 00021 (53.75%) | loss: 4.718652 | lrm: 0.93 | dt: 12.02ms | tok/sec: 340,708 | mfu: 3.26 | epoch: 1 | total time: 0.00m
+step 00022 (56.25%) | loss: 4.739947 | lrm: 0.88 | dt: 11.58ms | tok/sec: 353,560 | mfu: 3.38 | epoch: 1 | total time: 0.00m
+step 00023 (58.75%) | loss: 4.708605 | lrm: 0.82 | dt: 11.94ms | tok/sec: 343,130 | mfu: 3.28 | epoch: 1 | total time: 0.00m
+step 00024 (61.25%) | loss: 4.667486 | lrm: 0.77 | dt: 11.75ms | tok/sec: 348,709 | mfu: 3.33 | epoch: 1 | total time: 0.00m
+step 00025 (63.75%) | loss: 4.630491 | lrm: 0.73 | dt: 11.69ms | tok/sec: 350,416 | mfu: 3.35 | epoch: 1 | total time: 0.00m
+step 00026 (66.25%) | loss: 4.590734 | lrm: 0.68 | dt: 12.00ms | tok/sec: 341,236 | mfu: 3.26 | epoch: 1 | total time: 0.00m
+step 00027 (68.75%) | loss: 4.593598 | lrm: 0.62 | dt: 11.85ms | tok/sec: 345,574 | mfu: 3.30 | epoch: 1 | total time: 0.00m
+step 00028 (71.25%) | loss: 4.540015 | lrm: 0.57 | dt: 11.75ms | tok/sec: 348,688 | mfu: 3.33 | epoch: 1 | total time: 0.00m
+step 00029 (73.75%) | loss: 4.472181 | lrm: 0.52 | dt: 11.83ms | tok/sec: 346,249 | mfu: 3.31 | epoch: 1 | total time: 0.00m
+step 00030 (76.25%) | loss: 4.462824 | lrm: 0.48 | dt: 11.66ms | tok/sec: 351,154 | mfu: 3.36 | epoch: 1 | total time: 0.00m
+step 00031 (78.75%) | loss: 4.423968 | lrm: 0.43 | dt: 11.64ms | tok/sec: 352,010 | mfu: 3.36 | epoch: 1 | total time: 0.00m
+step 00032 (81.25%) | loss: 4.370813 | lrm: 0.38 | dt: 11.65ms | tok/sec: 351,657 | mfu: 3.36 | epoch: 1 | total time: 0.00m
+step 00033 (83.75%) | loss: 4.343809 | lrm: 0.32 | dt: 11.70ms | tok/sec: 350,159 | mfu: 3.35 | epoch: 1 | total time: 0.00m
+step 00034 (86.25%) | loss: 4.281753 | lrm: 0.27 | dt: 11.74ms | tok/sec: 349,021 | mfu: 3.34 | epoch: 1 | total time: 0.00m
+step 00035 (88.75%) | loss: 4.260353 | lrm: 0.23 | dt: 11.87ms | tok/sec: 345,081 | mfu: 3.30 | epoch: 1 | total time: 0.00m
+step 00036 (91.25%) | loss: 4.194492 | lrm: 0.18 | dt: 11.91ms | tok/sec: 343,817 | mfu: 3.29 | epoch: 1 | total time: 0.01m
+step 00037 (93.75%) | loss: 4.159616 | lrm: 0.12 | dt: 11.71ms | tok/sec: 349,902 | mfu: 3.34 | epoch: 1 | total time: 0.01m
+step 00038 (96.25%) | loss: 4.133114 | lrm: 0.07 | dt: 12.02ms | tok/sec: 340,877 | mfu: 3.26 | epoch: 1 | total time: 0.01m
+step 00039 (98.75%) | loss: 4.111213 | lrm: 0.02 | dt: 12.19ms | tok/sec: 336,108 | mfu: 3.21 | epoch: 1 | total time: 0.01m
+step 00040 (100.00%) | loss: 4.097718 | lrm: 0.00 | dt: 11.48ms | tok/sec: 356,865 | mfu: 3.41 | epoch: 1 | total time: 0.01m
+Step 00040 | Validation bpb: 2.3348
+Peak memory usage: 304.55MiB
+Total training time: 0.01m
+Minimum validation bpb: 2.3348
+Training FLOPs of this run: 5.669e+12 | cumulative incl. parents: 1.984e+13
+2026-11-30 09:00:20,761 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-30 09:00:20,762 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/yassin/nanochat/chatsft_checkpoints/smoke with step 40
+2026-11-30 09:00:20,902 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 256, 'vocab_size': 8192, 'n_layer': 4, 'n_head': 4, 'n_kv_head': 4, 'n_embd': 256, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Model: sft:smoke | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 40 problems from data/val
+================================================================================
+              code/mbpp_easy:   0.00%  (n=7)
+            code/python_math:   0.00%  (n=14)
+             math/arithmetic:   0.00%  (n=9)
+             math/gsm8k_easy:   0.00%  (n=10)
+                 family code:   0.00%
+                 family math:   0.00%
+                 FINAL SCORE:   0.00
+--------------------------------------------------------------------------------
+      inference tokens: mean 220 / max 256 per problem (allowance 16,384; inference FLOPs, not charged: 2.42e+09 per problem)
+            C_pretrain: 1.417e+13 FLOPs (  0.00% of budget)
+                 C_SFT: 5.669e+12 FLOPs (  0.00% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 1.984e+13 FLOPs (  0.00% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 2s
+[policy] /scratch/yassin/nanochat/chatsft_checkpoints/smoke step 40: 2 ledger stages, 1.984e+13 training FLOPs
+    - base_train: 1.417e+13 FLOPs (smoke, step 100)
+    -        sft: 5.669e+12 FLOPs (smoke, step 40)
+Wrote a data card TEMPLATE to /scratch/yassin/nanochat/submission_smoke/data_card.json: fill in the notes!
+Data: 4 sources in the lineage, C_data = 0.000e+00 FLOPs (see data_manifest.json)
+Budget (inference is fixed and not charged):
+            C_pretrain: 1.417e+13 FLOPs (  0.00% of budget)
+                 C_SFT: 5.669e+12 FLOPs (  0.00% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 1.984e+13 FLOPs (  0.00% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+
+Submission written to /scratch/yassin/nanochat/submission_smoke. Next, dry-run it on the validation suite (score + budget):
+    python -m scripts.evaluate --submission /scratch/yassin/nanochat/submission_smoke
+2026-11-30 09:00:29,990 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-30 09:00:29,991 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/yassin/nanochat/submission_smoke/policy with step 40
+2026-11-30 09:00:30,134 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 256, 'vocab_size': 8192, 'n_layer': 4, 'n_head': 4, 'n_kv_head': 4, 'n_embd': 256, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Model: /scratch/yassin/nanochat/submission_smoke/policy | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 20 problems from data/val
+================================================================================
+              code/mbpp_easy:   0.00%  (n=2)
+            code/python_math:   0.00%  (n=9)
+             math/arithmetic:   0.00%  (n=4)
+             math/gsm8k_easy:   0.00%  (n=5)
+                 family code:   0.00%
+                 family math:   0.00%
+                 FINAL SCORE:   0.00
+--------------------------------------------------------------------------------
+      inference tokens: mean 230 / max 256 per problem (allowance 16,384; inference FLOPs, not charged: 2.53e+09 per problem)
+            C_pretrain: 1.417e+13 FLOPs (  0.00% of budget)
+                 C_SFT: 5.669e+12 FLOPs (  0.00% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 1.984e+13 FLOPs (  0.00% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 1s
