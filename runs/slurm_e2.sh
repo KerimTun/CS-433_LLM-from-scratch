@@ -19,7 +19,7 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=46G
-#SBATCH --time=01:00:00
+#SBATCH --time=02:00:00
 #SBATCH --output=logs/%x_%j.log
 
 set -euo pipefail
@@ -34,7 +34,24 @@ export PATH="$HOME/.local/bin:$PATH"
 export OMP_NUM_THREADS=1
 export PYTHONUNBUFFERED=1
 
+# Install GPU dependencies.
+echo "Preparing Python environment..."
+
+uv sync --locked --extra gpu
+
 source .venv/bin/activate
+
+# Verify CUDA availability.
+python - <<'PY'
+import torch
+
+print("PyTorch:", torch.__version__)
+print("CUDA:", torch.version.cuda)
+
+assert torch.cuda.is_available(), "CUDA is not available"
+
+print("GPU:", torch.cuda.get_device_name(0))
+PY
 
 SHARED=/work/cs-433/team_mlck/nanochat
 CONFIG="$PWD/configs/experiments/e2"
