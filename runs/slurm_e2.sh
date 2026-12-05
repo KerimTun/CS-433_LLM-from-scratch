@@ -1,4 +1,3 @@
-
 #!/bin/bash
 
 # =============================================================================
@@ -16,6 +15,7 @@
 #SBATCH --job-name=e2_code
 #SBATCH --partition=l40s
 #SBATCH --account=cs-433
+#SBATCH --qos=academic
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=46G
