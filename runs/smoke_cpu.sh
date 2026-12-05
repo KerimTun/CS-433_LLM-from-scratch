@@ -7,7 +7,7 @@
 #   bash runs/smoke_cpu.sh
 # =============================================================================
 set -e
-export NANOCHAT_BASE_DIR="${NANOCHAT_BASE_DIR:-$HOME/.cache/nanochat_smoke}"        # base storage directory for the datasets, tokenizer, model checkpoints and other generated artifacts
+export NANOCHAT_BASE_DIR="${NANOCHAT_BASE_DIR:-$HOME/.cache/nanochat_smoke}"
 mkdir -p "$NANOCHAT_BASE_DIR"
 command -v uv &> /dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
 [ -d ".venv" ] || uv venv
