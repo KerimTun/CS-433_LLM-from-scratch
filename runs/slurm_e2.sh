@@ -34,10 +34,8 @@ export PATH="$HOME/.local/bin:$PATH"
 export OMP_NUM_THREADS=1
 export PYTHONUNBUFFERED=1
 
-# Install GPU dependencies.
-echo "Preparing Python environment..."
-
-uv sync --locked --extra gpu
+# Activate the previously prepared Python environment.
+echo "Activating Python environment..."
 
 source .venv/bin/activate
 
