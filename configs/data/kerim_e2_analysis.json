@@ -1,0 +1,34 @@
+{
+  "comment": "Exploratory SFT dataset analysis for E2. (NOTE : this is NOT a complete training recipe. I don't need to prepare pretraining datasets for E2.)",
+  "sft": {
+    "magicoder": {
+      "registry": "magicoder",
+      "max_docs": 1000,
+      "seed": 42
+    },
+    "mbpp": {
+      "registry": "mbpp",
+      "seed": 42
+    },
+    "tinygsm": {
+      "registry": "tinygsm",
+      "max_docs": 1000,
+      "seed": 42
+    },
+    "gsm8k": {
+      "registry": "gsm8k",
+      "max_docs": 1000,
+      "seed": 42
+    },
+    "metamathqa": {
+      "registry": "metamathqa",
+      "max_docs": 1000,
+      "seed": 42
+    },
+    "smoltalk": {
+      "registry": "smoltalk",
+      "max_docs": 1000,
+      "seed": 42
+    }
+  }
+}
