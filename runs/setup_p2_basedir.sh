@@ -24,7 +24,18 @@ for entry in "$SRC"/*; do
         mkdir -p "$DST/$name"
         for item in "$entry"/*; do
             [ -e "$item" ] || continue
-            [ -e "$DST/$name/$(basename "$item")" ] || ln -s "$item" "$DST/$name/$(basename "$item")"
+            sub="$name/$(basename "$item")"
+            if [ "$sub" = "data/sft" ] || [ "$sub" = "data/rl" ]; then
+                # SFT/RL sources live one level deeper (data/sft/<name>): new ones must land in /scratch too
+                [ -L "$DST/$sub" ] && rm "$DST/$sub"   # replaces the whole-folder link of an earlier version
+                mkdir -p "$DST/$sub"
+                for leaf in "$item"/*; do
+                    [ -e "$leaf" ] || continue
+                    [ -e "$DST/$sub/$(basename "$leaf")" ] || ln -s "$leaf" "$DST/$sub/$(basename "$leaf")"
+                done
+            else
+                [ -e "$DST/$sub" ] || ln -s "$item" "$DST/$sub"
+            fi
         done
     elif [ "$name" != "raw" ]; then
         [ -e "$DST/$name" ] || ln -s "$entry" "$DST/$name"   # tokenizer, task_data, files: link as a whole
@@ -33,5 +44,5 @@ done
 chmod -R a+rX "$DST" 2>/dev/null || true
 
 echo "Phase 2 base folder: $DST"
-ls -l "$DST" "$DST/data" | head -40
+ls -l "$DST" "$DST/data" "$DST/data/sft" "$DST/base_checkpoints" | head -60
 df -h /scratch | tail -1
