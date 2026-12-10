@@ -1,0 +1,15 @@
+Models
+  policy     d12: 12 layers, width 768, 6 heads, context 1024 | 110.1M scaling params, 286.3M total | 7.74e+08 FLOPs per training token
+
+Budget B = 3.00e+18 FLOPs
+  C_pretrain policy pretraining               1.32e+09 tokens (12.0 tokens/param)                   1.022e+18   34.08%
+  C_SFT      policy sft                       85 steps x 512 x 1024 tokens                          3.449e+16    1.15%
+  C_total                                                                                           1.057e+18   35.23%   OK, within budget
+  Left: 1.943e+18 FLOPs = 2.51e+09 more pretraining tokens for policy (or use --fill)
+  Training time: ~1.7 h on one A100-80GB (at the baseline's 1.72e+14 FLOP/s; smaller models reach a lower utilization)
+
+Flags for your experiment runner (they fix the compute of each stage; add --model-tag, --mixture, ... yourself):
+  policy pretraining   python -m scripts.base_train --depth 12 --num-iterations 2520 --batch-size 512
+                         # 2520 steps x 512 x 1024 tokens = 1.32e+09 tokens (12.0 tokens/param)
+  policy sft           python -m scripts.chat_sft --num-iterations 85 --batch-size 512
+                         # 512 sequences of 1024 tokens per step, padding included; SFT stops earlier if the mixture runs out
