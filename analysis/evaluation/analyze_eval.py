@@ -78,9 +78,13 @@ def load_run(path):
 
 
 def run_name(path):
+    """e0_rerun_outputs.jsonl -> e0_rerun; a file named outputs.jsonl takes its folder's name
+    (results/e4_tinygsm_run2/outputs.jsonl -> e4_tinygsm_run2)."""
     name = os.path.basename(path)
     for suffix in (".jsonl", "_outputs"):
         name = name[: -len(suffix)] if name.endswith(suffix) else name
+    if name == "outputs":
+        name = os.path.basename(os.path.dirname(os.path.abspath(path)))
     return name
 
 # -----------------------------------------------------------------------------
