@@ -7,7 +7,7 @@
 #   Usage (Kuma login node, repo root), one job per mixture:
 #       sbatch runs/slurm_pretrain_phase2.sh configs/mixtures/phase2_mix.json d12_p2_mix
 #       sbatch runs/slurm_pretrain_phase2.sh configs/mixtures/phase2_web.json d12_p2_web
-#   Checkpoints: $NANOCHAT_BASE_DIR/base_checkpoints/<tag>/ (every 1000 steps, so a killed
+#   Checkpoints: /scratch/$USER/nanochat_p2/base_checkpoints/<tag>/ (every 1000 steps, so a killed
 #   job can continue with:  ... --resume-from-step <last saved step>  via EXTRA_ARGS).
 # =============================================================================
 #SBATCH --job-name=pretrain_p2
@@ -26,7 +26,7 @@ TAG=${2:?usage: sbatch runs/slurm_pretrain_phase2.sh <mixture.json> <model_tag>}
 STEPS=${STEPS:-7000}
 
 export PATH=$HOME/.local/bin:$PATH
-export NANOCHAT_BASE_DIR=/work/cs-433/team_mlck/nanochat
+export NANOCHAT_BASE_DIR=/scratch/$USER/nanochat_p2   # see runs/setup_p2_basedir.sh
 cd ~/CS-433_LLM-from-scratch
 source .venv/bin/activate
 echo "Job $SLURM_JOB_ID on $(hostname) | commit $(git log -1 --oneline) | $(date)"
