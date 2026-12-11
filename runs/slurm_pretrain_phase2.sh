@@ -27,6 +27,7 @@ STEPS=${STEPS:-7000}
 
 export PATH=$HOME/.local/bin:$PATH
 export NANOCHAT_BASE_DIR=/scratch/$USER/nanochat_p2   # see runs/setup_p2_basedir.sh
+export PYTHONUNBUFFERED=1   # write log lines immediately (stdout to a file is otherwise held in large blocks)
 cd ~/CS-433_LLM-from-scratch
 source .venv/bin/activate
 echo "Job $SLURM_JOB_ID on $(hostname) | commit $(git log -1 --oneline) | $(date)"
