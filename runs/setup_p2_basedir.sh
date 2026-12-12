@@ -9,14 +9,21 @@
 #     is a symlink to /work: nothing is copied, nothing in /work is modified;
 #   - everything NEW (raw downloads, new data sources, Phase 2 checkpoints) is written to /scratch.
 # Run it again later to pick up new things teammates put in /work (existing links are kept).
+#
+# To also use what a teammate built in THEIR Phase 2 folder (data sources, checkpoints), give it:
+#       bash runs/setup_p2_basedir.sh /scratch/<teammate>/nanochat_p2
+# Their items are linked too (read-only); what you train still goes to your own folder.
 # /scratch is purged after 30 days: copy the FINAL chosen checkpoint to /work before Dec 17.
 # =============================================================================
 set -e
-SRC=/work/cs-433/team_mlck/nanochat
+WORK=/work/cs-433/team_mlck/nanochat
+TEAMMATE=${1:-}
 DST=/scratch/$USER/nanochat_p2
 mkdir -p "$DST/raw"
 chmod 755 /scratch/$USER "$DST"   # teammates can read Phase 2 data and checkpoints
 
+link_from() {   # link everything in folder $1 that is not already in $DST
+SRC=$1
 for entry in "$SRC"/*; do
     name=$(basename "$entry")
     if [ -d "$entry" ] && [ "$name" != "raw" ] && [ "$name" != "tokenizer" ] && [ "$name" != "task_data" ]; then
@@ -41,6 +48,12 @@ for entry in "$SRC"/*; do
         [ -e "$DST/$name" ] || ln -s "$entry" "$DST/$name"   # tokenizer, task_data, files: link as a whole
     fi
 done
+}
+link_from "$WORK"
+if [ -n "$TEAMMATE" ]; then
+    [ -d "$TEAMMATE" ] || { echo "Not found: $TEAMMATE"; exit 1; }
+    link_from "$TEAMMATE"
+fi
 chmod -R a+rX "$DST" 2>/dev/null || true
 
 echo "Phase 2 base folder: $DST"

@@ -2,6 +2,7 @@
 # =============================================================================
 # Phase 2: RL on an SFT model (fixed pipeline), then the official evaluation.
 #   sbatch runs/slurm_rl_phase2.sh <sft_tag> <rl_tag> [math_tokens] [code_tokens]
+# Final recipe: 2.5e6 + 2.5e6 tokens ("short RL"). Results: /scratch/$USER/results_p2/<rl_tag>/
 # Default 1e7 + 1e7 tokens (~2.1e16 FLOPs, 0.7% of B; ~2 h on an L40S). Saves a checkpoint every
 # 100 steps (the RL problems must be built once: python -m scripts.prepare_data --rl).
 # =============================================================================
@@ -28,7 +29,7 @@ echo "Job $SLURM_JOB_ID on $(hostname) | commit $(git log -1 --oneline) | $(date
 echo "sft=$SFT rl_tag=$TAG math_tokens=$MATH code_tokens=$CODE"
 python -m scripts.chat_rl --source sft --model-tag "$SFT" --output-tag "$TAG" \
     --math-tokens "$MATH" --code-tokens "$CODE"
-R=/work/cs-433/team_mlck/results/p2/$TAG
+R=${RESULTS_ROOT:-/scratch/$USER/results_p2}/$TAG   # /work is over quota for outputs.jsonl
 mkdir -p "$R"
 python -m scripts.evaluate --model "rl:$TAG" --output "$R/result.json" --save-outputs "$R/outputs.jsonl"
 echo "Done $(date)"

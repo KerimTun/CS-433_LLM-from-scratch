@@ -12,7 +12,7 @@
 #   done
 # The same SFT on d12_shared is E5 itself (13.83): the reference point.
 #
-# Results: /work/cs-433/team_mlck/results/p2/<sft_tag>/{result.json,outputs.jsonl}  (small files)
+# Results: /scratch/$USER/results_p2/<sft_tag>/{result.json,outputs.jsonl} (set RESULTS_ROOT to change)
 # SFT checkpoints: /scratch/$USER/nanochat_p2/chatsft_checkpoints/<sft_tag>/
 # =============================================================================
 #SBATCH --job-name=sft_p2
@@ -42,7 +42,7 @@ echo "base=$BASE sft_tag=$TAG mixture=$MIX steps=$STEPS"
 python -m scripts.chat_sft --model-tag "$BASE" --output-tag "$TAG" --mixture "$MIX" \
     --num-iterations "$STEPS" --device-batch-size 32 --val-every -1
 
-R=/work/cs-433/team_mlck/results/p2/$TAG
+R=${RESULTS_ROOT:-/scratch/$USER/results_p2}/$TAG   # /work is over quota for outputs.jsonl
 mkdir -p "$R"
 python -m scripts.evaluate --model "sft:$TAG" --output "$R/result.json" --save-outputs "$R/outputs.jsonl"
 echo "Done $(date)"
