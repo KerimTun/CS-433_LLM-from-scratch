@@ -72,11 +72,36 @@ printf '%s\n' "$MIXTURE" > "$RESULTS/mixture.txt"
 # 2. Create isolated experiment storage
 # -----------------------------------------------------------------------------
 
-mkdir -p "/scratch/$USER/nanochat_e2b"
+STORAGE_MODE="${CS433_STORAGE:-scratch}"
+
+case "$STORAGE_MODE" in
+    scratch)
+        STORAGE_ROOT="/scratch/$USER/nanochat_e2b"
+        mkdir -p "$STORAGE_ROOT"
+        ;;
+    local)
+        : "${TMPDIR:?Missing node-local TMPDIR}"
+        test -d "$TMPDIR"
+        STORAGE_ROOT="$TMPDIR"
+
+        findmnt -T "$STORAGE_ROOT"
+        df -h "$STORAGE_ROOT"
+
+        AVAILABLE="$(df -B1 --output=avail "$STORAGE_ROOT" | tail -n 1)"
+        test "$AVAILABLE" -ge $((20 * 1024**3))
+        ;;
+    *)
+        echo "Invalid storage mode: $STORAGE_MODE" >&2
+        exit 1
+        ;;
+esac
 
 NANOCHAT_BASE_DIR="$(mktemp -d \
-    "/scratch/$USER/nanochat_e2b/run_${SLURM_JOB_ID}.XXXXXX")"
+    "$STORAGE_ROOT/run_${SLURM_JOB_ID}.XXXXXX")"
+
 export NANOCHAT_BASE_DIR
+
+printf '%s\n' "$STORAGE_MODE" > "$RESULTS/storage_mode.txt"
 
 echo "$NANOCHAT_BASE_DIR" > "$RESULTS/storage.txt"
 
@@ -236,6 +261,35 @@ PY
 # -----------------------------------------------------------------------------
 # 7. Run official full evaluation
 # -----------------------------------------------------------------------------
+
+# Preserve the final checkpoint before node-local cleanup.
+if [[ "$STORAGE_MODE" == "local" ]]; then
+    BACKUP_ROOT="$HOME/cs433_checkpoint_backup"
+    BACKUP="$BACKUP_ROOT/$TAG"
+
+    (
+        umask 077
+        mkdir -p "$BACKUP_ROOT"
+        mkdir "$BACKUP"
+
+        (
+            cd "$CHECKPOINT"
+            sha256sum model_000085.pt meta_000085.json
+        ) > "$BACKUP/SHA256SUMS"
+
+        cp "$CHECKPOINT/model_000085.pt" "$BACKUP/"
+        cp "$CHECKPOINT/meta_000085.json" "$BACKUP/"
+
+        (
+            cd "$BACKUP"
+            sha256sum -c SHA256SUMS
+        )
+    )
+
+    printf '%s\n' "$BACKUP" > "$RESULTS/checkpoint_backup.txt"
+
+    echo "PASS: Final checkpoint preserved at $BACKUP"
+fi
 
 echo "Starting official evaluation..."
 
