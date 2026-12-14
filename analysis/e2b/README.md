@@ -6,7 +6,7 @@ Increasing the proportion of code-oriented SFT data beyond E2 at fixed training 
 
 ### Experimental design
 
-E2b is designed to start from the same pretrained checkpoint as E0 and E2 (`d12_shared`, step 2520), using the same tokenizer, inherited optimizer state, model architecture, sequence length, batch configuration and SFT training budget.
+E2b starts from the same pretrained checkpoint as E0 and E2 (`d12_shared`, step 2520), using the same tokenizer, inherited optimizer state, model architecture, sequence length, batch configuration and SFT training budget.
 
 Baseline mixture (E0):
 
@@ -107,7 +107,7 @@ The SHA-256 hashes of the pretrained model, metadata and optimizer state were ve
 
 The reported dataset statistics describe the full configured mixture rather than the exact conversations and supervised tokens consumed under the training cap. The packing simulation estimates training duration and mixture coverage; it does not measure actual training or validation performance.
 
-E2 and E2b use an explicit iteration cap, whereas E0 uses automatic stopping. This may introduce differences in learning-rate trajectories when comparing against E0.
+E0 uses dataset-driven stopping (num_iterations=-1), whereas E2 and E2b use an explicit 85-step cap. The official SFT implementation computes progress differently under these stopping modes. The recorded LR multipliers differ during steps 43-84. Their sums are 62.63 for E0 and 63.19 for E2, a relative difference of approximately 0.89%. All 21 non-baseline runs match at logged precision. Comparisons against E0 therefore contain a potential optimization-schedule confound.
 
 Matching training FLOPs does not match supervised-token counts or packing efficiency. E2b trades some supervision quantity and packing efficiency for greater programming specialization.
 
@@ -117,7 +117,7 @@ MBPP contains only 446 unique prepared training conversations. Increasing its we
 
 The official validation suite measures math and code performance but does not directly measure general conversational ability.
 
-Shared checkpoint identity has been verified against the original E2 run. Actual training completion and compute matching must still be confirmed from the completed E2b run and checkpoint ledger. No E2b evaluation results are reported here.
+All three E2b repetitions completed successfully. Their checkpoint metadata and compute ledgers have been verified. Recorded training controls match E2, including the learning-rate multipliers at logged precision.
 
 ### Reproducibility
 
@@ -131,24 +131,67 @@ Shared checkpoint identity has been verified against the original E2 run. Actual
 - Historical source statistics: `analysis/e2b/results/source_stats.txt`
 - Candidate simulations: `analysis/e2b/results/candidate_stats.txt`
 
+### Completed experimental results
 
+| Run | Slurm job | Code (%) | Math (%) | Final score |
+|---|---:|---:|---:|---:|
+| e2b_code | 5323698 | 6.00 | 2.11 | 4.06 |
+| e2b_code_run2 | 5326654 | 5.00 | 2.11 | 3.56 |
+| e2b_code_run3 | 5326655 | 6.00 | 1.77 | 3.89 |
 
-### Experimental results
+All three runs completed the planned 85 optimization steps.
 
-E2b completed successfully on December 14, 2026 (slurm job 5323698).
+Mean and sample standard deviation across three repetitions:
 
-All 85 planned optimization steps were completed. The actual compute ledger confirms exact agreement with the planned training compute and the same pretrained initialization as E2.
+| Experiment | Code (%) | Math (%) | Final score |
+|---|---:|---:|---:|
+| E2 | 10.63 ± 0.63 | 1.77 ± 0.34 | 6.20 ± 0.25 |
+| E2b | 5.67 ± 0.58 | 2.00 ± 0.20 | 3.83 ± 0.25 |
 
-| Metric | E2 | E2b |
+Benchmark-level means:
+
+| Benchmark | E2 (%) | E2b (%) |
 |---|---:|---:|
-| Code-source token share | 40.1% | 89.9% |
-| Code accuracy | 11.30% | 6.00% |
-| Math accuracy | 1.43% | 2.11% |
-| Final score | 6.36 | 4.06 |
+| MBPP Easy | 1.10 | 0.00 |
+| Python Math | 20.17 | 11.33 |
+| Arithmetic | 1.50 | 1.50 |
+| GSM8K Easy | 2.04 | 2.49 |
 
-The initial hypothesis was not supported by this experiment. Aggressive code-oriented specialization did not improve programming performance under the selected mixture and fixed computational budget.
+### Scientific interpretation
 
-### Error analysis
+The original hypothesis is not supported by the observed results.
+
+Increasing the MBPP and Magicoder rendered-token share from
+40.1% to 89.9% reduces mean code accuracy by approximately
+46.7% relative to E2. The mean final score decreases by
+approximately 38.2%.
+
+The deterioration in Python Math accounts for approximately
+89% of the decline in code-family performance.
+
+All three E2 final scores exceed all three E2b final scores.
+
+Despite identical recorded training compute, E2b also has:
+
+- Lower full-mixture supervision density: 52.88% versus 64.37%.
+- Fewer full-mixture supervised tokens: 22.70M versus 28.65M.
+- Higher estimated packing padding: 5.06% versus 1.89%.
+- Greater repetition of MBPP and Magicoder training examples.
+
+The simultaneous changes in dataset allocation, repetition,
+supervision and packing prevent individual causal effects
+from being isolated.
+
+The results do not imply that code-oriented data is inherently
+harmful. They demonstrate that this particular aggressive
+specialization recipe performs worse under the studied conditions.
+
+### Preliminary error analysis — first repetition only
+
+The following analysis concerns the original E2b run
+(job 5323698), compared with the original E2 run.
+It must not be interpreted as aggregated evidence across
+all three repetitions.
 
 Of the 91 MBPP validation responses:
 
@@ -164,19 +207,40 @@ The simultaneous changes in dataset allocation, supervision density, repetition 
 
 All error analysis was conducted after training for descriptive evaluation purposes. No validation examples or generated validation responses were incorporated into E2b training.
 
+Detailed error classification across all six E2/E2b runs
+remains pending.
+
 ### Final compute accounting
+
+Per completed E2b run:
 
 - Completed optimization steps: 85.
 - Processed SFT token positions: 44,564,480.
-- Actual SFT compute: 3.448630413361152 × 10¹⁶ FLOPs.
-- Cumulative training compute: 1.0569037913889178 × 10¹⁸ FLOPs.
+- Actual SFT compute: 3.448630413361152e16 FLOPs.
+- Cumulative training compute: 1.0569037913889178e18 FLOPs.
 - Budget utilization: 35.23%.
 - Declared data-selection FLOPs: 0.
 
-### Results archive
+Total SFT compute across the three E2b runs:
+1.0345891240083456e17 FLOPs.
 
-Experimental results, logs, evaluation outputs and compute metadata are stored at:
+Combined SFT compute across all six E2/E2b runs:
+2.0691782480166912e17 FLOPs.
 
-`/work/cs-433/team_mlck/results/e2b_code/`
+### Results archives
 
-All 12 archived evidence files passed SHA-256 verification. Durable checkpoint archival remains pending.
+- `/work/cs-433/team_mlck/results/e2b_code/`
+- `/work/cs-433/team_mlck/results/e2b_code_run2/`
+- `/work/cs-433/team_mlck/results/e2b_code_run3/`
+
+All three evidence archive manifests passed SHA-256 verification.
+
+Final checkpoints have been preserved separately. Some copies
+are in personal storage, and durable teammate access remains
+to be confirmed.
+
+See [the comparison analysis guide](../comparison/README.md)
+for the consolidated analysis and reproduction procedure.
+
+Historical dataset provenance, exact software-environment
+equivalence and statistical independence are not fully certified.
