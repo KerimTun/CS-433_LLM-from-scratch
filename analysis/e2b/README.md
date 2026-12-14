@@ -130,3 +130,53 @@ Shared checkpoint identity has been verified against the original E2 run. Actual
 - Isolated input verification: `analysis/e2b/results/simulation_input_verification.txt`
 - Historical source statistics: `analysis/e2b/results/source_stats.txt`
 - Candidate simulations: `analysis/e2b/results/candidate_stats.txt`
+
+
+
+### Experimental results
+
+E2b completed successfully on December 14, 2026 (slurm job 5323698).
+
+All 85 planned optimization steps were completed. The actual compute ledger confirms exact agreement with the planned training compute and the same pretrained initialization as E2.
+
+| Metric | E2 | E2b |
+|---|---:|---:|
+| Code-source token share | 40.1% | 89.9% |
+| Code accuracy | 11.30% | 6.00% |
+| Math accuracy | 1.43% | 2.11% |
+| Final score | 6.36 | 4.06 |
+
+The initial hypothesis was not supported by this experiment. Aggressive code-oriented specialization did not improve programming performance under the selected mixture and fixed computational budget.
+
+### Error analysis
+
+Of the 91 MBPP validation responses:
+
+- 63 (69.23%) were syntactically valid.
+- 28 (30.77%) were syntactically invalid.
+- None passed the official evaluation.
+
+A paired comparison with E2 identified one regression, no improvements and 90 problems that neither model solved.
+
+Syntactic invalidity alone therefore cannot explain the observed failures.
+
+The simultaneous changes in dataset allocation, supervision density, repetition and packing efficiency prevent individual causal effects from being isolated.
+
+All error analysis was conducted after training for descriptive evaluation purposes. No validation examples or generated validation responses were incorporated into E2b training.
+
+### Final compute accounting
+
+- Completed optimization steps: 85.
+- Processed SFT token positions: 44,564,480.
+- Actual SFT compute: 3.448630413361152 × 10¹⁶ FLOPs.
+- Cumulative training compute: 1.0569037913889178 × 10¹⁸ FLOPs.
+- Budget utilization: 35.23%.
+- Declared data-selection FLOPs: 0.
+
+### Results archive
+
+Experimental results, logs, evaluation outputs and compute metadata are stored at:
+
+`/work/cs-433/team_mlck/results/e2b_code/`
+
+All 12 archived evidence files passed SHA-256 verification. Durable checkpoint archival remains pending.
