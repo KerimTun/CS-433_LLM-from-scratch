@@ -74,8 +74,9 @@ printf '%s\n' "$MIXTURE" > "$RESULTS/mixture.txt"
 
 mkdir -p "/scratch/$USER/nanochat_e2"
 
-export NANOCHAT_BASE_DIR="$(mktemp -d \
+NANOCHAT_BASE_DIR="$(mktemp -d \
     "/scratch/$USER/nanochat_e2/run_${SLURM_JOB_ID}.XXXXXX")"
+export NANOCHAT_BASE_DIR
 
 echo "$NANOCHAT_BASE_DIR" > "$RESULTS/storage.txt"
 
