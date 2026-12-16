@@ -1,0 +1,76 @@
+Job 5266175 on kl011 | commit 871fbeb add: plot script for evaluation figures | jeu 10 déc 2026 17:44:46 CET
+scratch         433T  288T  145T  67% /scratch
+=== pretrain source 'fineweb10': {'registry': 'fineweb', 'num_shards': 10, 'notes': "first 10 of 15 FineWeb files (~7B tokens): includes the 4 files of 'fineweb', so never mix the two"}
+Downloaded 00000.parquet
+Downloaded 00005.parquet
+Downloaded 00003.parquet
+Downloaded 00008.parquet
+Downloaded 00004.parquet
+Downloaded 00006.parquet
+Downloaded 00002.parquet
+Downloaded 00007.parquet
+[fineweb10] part 1/10: 1,048,417 unique documents, 0 contaminated
+[fineweb10] part 2/10: 1,045,932 unique documents, 0 contaminated
+[fineweb10] part 3/10: 1,045,326 unique documents, 0 contaminated
+[fineweb10] part 4/10: 1,044,685 unique documents, 0 contaminated
+[fineweb10] part 5/10: 1,038,229 unique documents, 0 contaminated
+[fineweb10] part 6/10: 1,043,812 unique documents, 0 contaminated
+[fineweb10] part 7/10: 1,040,181 unique documents, 0 contaminated
+[fineweb10] part 8/10: 1,039,867 unique documents, 0 contaminated
+[fineweb10] part 9/10: 1,030,223 unique documents, 0 contaminated
+[fineweb10] part 10/10: 1,034,062 unique documents, 0 contaminated
+[fineweb10] built: {'raw': 10436294, 'empty': 0, 'filtered': 0, 'duplicates': 25560, 'contaminated': 0, 'train': 10408734, 'val': 2000} -> /scratch/diongue/nanochat_p2/data/fineweb10 (fingerprint 5b64c9ea375c)
+=== pretrain source 'finemath12': {'registry': 'finemath', 'num_shards': 12, 'notes': 'FineMath-4+, 12 of 64 files (~1.9B tokens)'}
+Downloaded 00005.parquet
+Downloaded 00007.parquet
+Downloaded 00002.parquet
+Downloaded 00008.parquet
+Downloaded 00000.parquet
+Downloaded 00006.parquet
+Downloaded 00001.parquet
+Downloaded 00011.parquet
+[finemath12] part 1/12: 104,680 unique documents, 0 contaminated
+[finemath12] part 2/12: 104,680 unique documents, 1 contaminated
+[finemath12] part 3/12: 104,680 unique documents, 1 contaminated
+[finemath12] part 4/12: 104,680 unique documents, 0 contaminated
+[finemath12] part 5/12: 104,680 unique documents, 0 contaminated
+[finemath12] part 6/12: 104,680 unique documents, 1 contaminated
+[finemath12] part 7/12: 104,680 unique documents, 2 contaminated
+[finemath12] part 8/12: 104,680 unique documents, 2 contaminated
+[finemath12] part 9/12: 104,680 unique documents, 1 contaminated
+[finemath12] part 10/12: 104,680 unique documents, 2 contaminated
+[finemath12] part 11/12: 104,680 unique documents, 1 contaminated
+[finemath12] part 12/12: 104,680 unique documents, 1 contaminated
+[finemath12] built: {'raw': 1256160, 'empty': 0, 'filtered': 0, 'duplicates': 0, 'contaminated': 12, 'train': 1254148, 'val': 2000} -> /scratch/diongue/nanochat_p2/data/finemath12 (fingerprint bae202872c0f)
+=== pretrain source 'codeparrot10': {'registry': 'codeparrot', 'num_shards': 10, 'notes': 'all 10 files of the CodeParrot-clean parquet export'}
+Downloaded 00003.parquet
+Downloaded 00001.parquet
+Downloaded 00002.parquet
+Downloaded 00009.parquet
+Downloaded 00005.parquet
+Downloaded 00006.parquet
+[codeparrot10] part 1/10: 49,796 unique documents, 0 contaminated
+[codeparrot10] part 2/10: 48,161 unique documents, 0 contaminated
+[codeparrot10] part 3/10: 46,899 unique documents, 0 contaminated
+[codeparrot10] part 4/10: 48,409 unique documents, 0 contaminated
+[codeparrot10] part 5/10: 46,595 unique documents, 0 contaminated
+[codeparrot10] part 6/10: 48,335 unique documents, 0 contaminated
+[codeparrot10] part 7/10: 47,489 unique documents, 0 contaminated
+[codeparrot10] part 8/10: 48,008 unique documents, 0 contaminated
+[codeparrot10] part 9/10: 47,333 unique documents, 0 contaminated
+[codeparrot10] part 10/10: 41,253 unique documents, 0 contaminated
+[codeparrot10] built: {'raw': 477028, 'empty': 0, 'filtered': 0, 'duplicates': 4750, 'contaminated': 0, 'train': 470278, 'val': 2000} -> /scratch/diongue/nanochat_p2/data/codeparrot10 (fingerprint 834a4fea59af)
+=== sft source 'tinygsm_xl': {'registry': 'tinygsm', 'max_docs': 600000, 'notes': 'for a longer SFT (more steps) without repeating TinyGSM'}
+[tinygsm_xl] part 1/1: 679,633 unique documents, 1 contaminated
+[tinygsm_xl] built: {'raw': 696830, 'empty': 0, 'filtered': 0, 'duplicates': 17197, 'contaminated': 1, 'train': 600000, 'val': 500} -> /scratch/diongue/nanochat_p2/data/sft/tinygsm_xl (fingerprint 2ea40a5598a4)
+
+Summary:
+  pretrain          fineweb10: train 10,408,734 | val 2,000 | duplicates 25,560 | contaminated 0 | fingerprint 5b64c9ea375c
+  pretrain         finemath12: train 1,254,148 | val 2,000 | duplicates 0 | contaminated 12 | fingerprint bae202872c0f
+  pretrain       codeparrot10: train 470,278 | val 2,000 | duplicates 4,750 | contaminated 0 | fingerprint 834a4fea59af
+       sft         tinygsm_xl: train 600,000 | val 500 | duplicates 17,197 | contaminated 1 | fingerprint 2ea40a5598a4
+Done jeu 10 déc 2026 19:33:15 CET
+25G	/scratch/diongue/nanochat_p2/raw
+19G	/scratch/diongue/nanochat_p2/data/fineweb10
+3.1G	/scratch/diongue/nanochat_p2/data/finemath12
+1.7G	/scratch/diongue/nanochat_p2/data/codeparrot10

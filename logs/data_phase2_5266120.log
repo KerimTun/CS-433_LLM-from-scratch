@@ -1,0 +1,4 @@
+Job 5266120 on kl008 | commit 871fbeb add: plot script for evaluation figures | jeu 10 déc 2026 17:33:38 CET
+swork           6.3P  4.4P  2.0P  69% /work
+=== pretrain source 'fineweb10': {'registry': 'fineweb', 'num_shards': 10, 'notes': "first 10 of 15 FineWeb files (~7B tokens): includes the 4 files of 'fineweb', so never mix the two"}
+slurmstepd: error: *** JOB 5266120 ON kl008 CANCELLED AT 2026-12-10T17:34:21 ***

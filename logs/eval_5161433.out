@@ -1,0 +1,252 @@
+2026-12-01 11:39:42,412 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 11:39:42,417 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_mlck/nanochat/chatsft_checkpoints/e0_baseline with step 25
+2026-12-01 11:39:43,964 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Model: sft:e0_baseline:25 | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 3.91% | 29s
+  [512/638] running accuracy 2.54% | 57s
+  [638/638] running accuracy 2.04% | 70s
+================================================================================
+              code/mbpp_easy:   0.00%  (n=91)
+            code/python_math:   0.00%  (n=200)
+             math/arithmetic:   3.50%  (n=200)
+             math/gsm8k_easy:   4.08%  (n=147)
+                 family code:   0.00%
+                 family math:   3.79%
+                 FINAL SCORE:   1.90
+--------------------------------------------------------------------------------
+      inference tokens: mean 472 / max 802 per problem (allowance 16,384; inference FLOPs, not charged: 1.09e+11 per problem)
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 1.014e+16 FLOPs (  0.34% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 1.033e+18 FLOPs ( 34.42% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 70s
+Wrote /work/cs-433/team_mlck/results/official/e0_baseline:25.json
+Wrote /work/cs-433/team_mlck/results/official/e0_baseline:25_outputs.jsonl
+2026-12-01 11:41:10,316 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 11:41:10,318 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_mlck/nanochat/chatsft_checkpoints/e0_baseline with step 50
+2026-12-01 11:41:11,877 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Model: sft:e0_baseline:50 | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 1.56% | 23s
+  [512/638] running accuracy 6.84% | 42s
+  [638/638] running accuracy 6.43% | 52s
+================================================================================
+              code/mbpp_easy:   1.10%  (n=91)
+            code/python_math:  16.00%  (n=200)
+             math/arithmetic:   2.00%  (n=200)
+             math/gsm8k_easy:   2.72%  (n=147)
+                 family code:   8.55%
+                 family math:   2.36%
+                 FINAL SCORE:   5.45
+--------------------------------------------------------------------------------
+      inference tokens: mean 357 / max 802 per problem (allowance 16,384; inference FLOPs, not charged: 8.15e+10 per problem)
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 2.029e+16 FLOPs (  0.68% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 1.043e+18 FLOPs ( 34.76% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 52s
+Wrote /work/cs-433/team_mlck/results/official/e0_baseline:50.json
+Wrote /work/cs-433/team_mlck/results/official/e0_baseline:50_outputs.jsonl
+2026-12-01 11:42:11,506 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 11:42:11,510 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_mlck/nanochat/chatsft_checkpoints/e0_baseline with step 75
+2026-12-01 11:42:13,117 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Model: sft:e0_baseline:75 | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 4.30% | 17s
+  [512/638] running accuracy 6.84% | 32s
+  [638/638] running accuracy 6.74% | 42s
+================================================================================
+              code/mbpp_easy:   0.00%  (n=91)
+            code/python_math:  14.50%  (n=200)
+             math/arithmetic:   4.00%  (n=200)
+             math/gsm8k_easy:   4.08%  (n=147)
+                 family code:   7.25%
+                 family math:   4.04%
+                 FINAL SCORE:   5.65
+--------------------------------------------------------------------------------
+      inference tokens: mean 257 / max 608 per problem (allowance 16,384; inference FLOPs, not charged: 5.83e+10 per problem)
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 3.043e+16 FLOPs (  1.01% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 1.053e+18 FLOPs ( 35.09% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 42s
+Wrote /work/cs-433/team_mlck/results/official/e0_baseline:75.json
+Wrote /work/cs-433/team_mlck/results/official/e0_baseline:75_outputs.jsonl
+2026-12-01 11:42:58,764 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 11:42:58,764 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_mlck/nanochat/chatsft_checkpoints/e0_rerun with step 25
+2026-12-01 11:43:00,242 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Model: sft:e0_rerun:25 | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 3.52% | 23s
+  [512/638] running accuracy 2.34% | 47s
+  [638/638] running accuracy 1.88% | 59s
+================================================================================
+              code/mbpp_easy:   0.00%  (n=91)
+            code/python_math:   0.50%  (n=200)
+             math/arithmetic:   4.00%  (n=200)
+             math/gsm8k_easy:   2.04%  (n=147)
+                 family code:   0.25%
+                 family math:   3.02%
+                 FINAL SCORE:   1.64
+--------------------------------------------------------------------------------
+      inference tokens: mean 437 / max 665 per problem (allowance 16,384; inference FLOPs, not charged: 1.00e+11 per problem)
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 1.014e+16 FLOPs (  0.34% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 1.033e+18 FLOPs ( 34.42% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 59s
+Wrote /work/cs-433/team_mlck/results/official/e0_rerun:25.json
+Wrote /work/cs-433/team_mlck/results/official/e0_rerun:25_outputs.jsonl
+2026-12-01 11:44:03,303 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 11:44:03,303 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_mlck/nanochat/chatsft_checkpoints/e0_rerun with step 50
+2026-12-01 11:44:04,883 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Model: sft:e0_rerun:50 | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 0.78% | 22s
+  [512/638] running accuracy 6.05% | 38s
+  [638/638] running accuracy 7.05% | 48s
+================================================================================
+              code/mbpp_easy:   2.20%  (n=91)
+            code/python_math:  19.00%  (n=200)
+             math/arithmetic:   1.00%  (n=200)
+             math/gsm8k_easy:   2.04%  (n=147)
+                 family code:  10.60%
+                 family math:   1.52%
+                 FINAL SCORE:   6.06
+--------------------------------------------------------------------------------
+      inference tokens: mean 317 / max 665 per problem (allowance 16,384; inference FLOPs, not charged: 7.24e+10 per problem)
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 2.029e+16 FLOPs (  0.68% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 1.043e+18 FLOPs ( 34.76% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 48s
+Wrote /work/cs-433/team_mlck/results/official/e0_rerun:50.json
+Wrote /work/cs-433/team_mlck/results/official/e0_rerun:50_outputs.jsonl
+2026-12-01 11:44:56,747 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 11:44:56,747 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_mlck/nanochat/chatsft_checkpoints/e0_rerun with step 75
+2026-12-01 11:44:58,092 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Model: sft:e0_rerun:75 | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 2.73% | 16s
+  [512/638] running accuracy 7.62% | 31s
+  [638/638] running accuracy 8.15% | 40s
+================================================================================
+              code/mbpp_easy:   2.20%  (n=91)
+            code/python_math:  18.50%  (n=200)
+             math/arithmetic:   2.00%  (n=200)
+             math/gsm8k_easy:   6.12%  (n=147)
+                 family code:  10.35%
+                 family math:   4.06%
+                 FINAL SCORE:   7.21
+--------------------------------------------------------------------------------
+      inference tokens: mean 240 / max 648 per problem (allowance 16,384; inference FLOPs, not charged: 5.44e+10 per problem)
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 3.043e+16 FLOPs (  1.01% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 1.053e+18 FLOPs ( 35.09% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 40s
+Wrote /work/cs-433/team_mlck/results/official/e0_rerun:75.json
+Wrote /work/cs-433/team_mlck/results/official/e0_rerun:75_outputs.jsonl
+2026-12-01 11:45:41,958 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 11:45:41,959 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_mlck/nanochat/chatsft_checkpoints/e0_rerun2 with step 25
+2026-12-01 11:45:43,473 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Model: sft:e0_rerun2:25 | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 3.91% | 24s
+  [512/638] running accuracy 2.73% | 47s
+  [638/638] running accuracy 2.19% | 59s
+================================================================================
+              code/mbpp_easy:   0.00%  (n=91)
+            code/python_math:   0.00%  (n=200)
+             math/arithmetic:   3.50%  (n=200)
+             math/gsm8k_easy:   4.76%  (n=147)
+                 family code:   0.00%
+                 family math:   4.13%
+                 FINAL SCORE:   2.07
+--------------------------------------------------------------------------------
+      inference tokens: mean 436 / max 802 per problem (allowance 16,384; inference FLOPs, not charged: 1.00e+11 per problem)
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 1.014e+16 FLOPs (  0.34% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 1.033e+18 FLOPs ( 34.42% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 59s
+Wrote /work/cs-433/team_mlck/results/official/e0_rerun2:25.json
+Wrote /work/cs-433/team_mlck/results/official/e0_rerun2:25_outputs.jsonl
+2026-12-01 11:46:46,043 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 11:46:46,043 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_mlck/nanochat/chatsft_checkpoints/e0_rerun2 with step 50
+2026-12-01 11:46:47,768 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Model: sft:e0_rerun2:50 | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 1.56% | 18s
+  [512/638] running accuracy 4.88% | 35s
+  [638/638] running accuracy 5.02% | 45s
+================================================================================
+              code/mbpp_easy:   1.10%  (n=91)
+            code/python_math:  13.00%  (n=200)
+             math/arithmetic:   1.50%  (n=200)
+             math/gsm8k_easy:   1.36%  (n=147)
+                 family code:   7.05%
+                 family math:   1.43%
+                 FINAL SCORE:   4.24
+--------------------------------------------------------------------------------
+      inference tokens: mean 279 / max 665 per problem (allowance 16,384; inference FLOPs, not charged: 6.35e+10 per problem)
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 2.029e+16 FLOPs (  0.68% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 1.043e+18 FLOPs ( 34.76% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 45s
+Wrote /work/cs-433/team_mlck/results/official/e0_rerun2:50.json
+Wrote /work/cs-433/team_mlck/results/official/e0_rerun2:50_outputs.jsonl
+2026-12-01 11:47:36,260 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 11:47:36,260 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_mlck/nanochat/chatsft_checkpoints/e0_rerun2 with step 75
+2026-12-01 11:47:37,713 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Model: sft:e0_rerun2:75 | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 2.73% | 17s
+  [512/638] running accuracy 7.81% | 32s
+  [638/638] running accuracy 7.68% | 42s
+================================================================================
+              code/mbpp_easy:   0.00%  (n=91)
+            code/python_math:  19.50%  (n=200)
+             math/arithmetic:   3.00%  (n=200)
+             math/gsm8k_easy:   2.72%  (n=147)
+                 family code:   9.75%
+                 family math:   2.86%
+                 FINAL SCORE:   6.31
+--------------------------------------------------------------------------------
+      inference tokens: mean 251 / max 648 per problem (allowance 16,384; inference FLOPs, not charged: 5.69e+10 per problem)
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 3.043e+16 FLOPs (  1.01% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 1.053e+18 FLOPs ( 35.09% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 42s
+Wrote /work/cs-433/team_mlck/results/official/e0_rerun2:75.json
+Wrote /work/cs-433/team_mlck/results/official/e0_rerun2:75_outputs.jsonl
