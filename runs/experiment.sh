@@ -23,8 +23,9 @@
 # Measured on 1x L40S: data ~2-3 h (download), pretraining ~7 h, SFT ~1 h, RL ~0.5 h, evaluation a few minutes.
 #
 # Testing the runner at small scale (all defaults below are the recipe; only change them for a test):
-#   DEPTH=4 PRETRAIN_STEPS=20 SFT_STEPS=5 RL_TOKENS=2e4 TAG=smoke OUT=submission_smoke bash runs/experiment.sh
-# Sources that are already built and up to date are not rebuilt (prepare_data checks their manifests).
+#   SKIP_DATA=1 DEPTH=4 PRETRAIN_STEPS=20 SFT_STEPS=5 RL_TOKENS=2e4 TAG=smoke OUT=submission_smoke bash runs/experiment.sh
+# SKIP_DATA=1 (tests only) reuses the data already built in $NANOCHAT_BASE_DIR: prepare_data always downloads the
+# raw files first (~80 GB), even for sources that are up to date.
 # =============================================================================
 set -e
 export OMP_NUM_THREADS=1
@@ -39,6 +40,7 @@ DEPTH="${DEPTH:-12}"
 PRETRAIN_STEPS="${PRETRAIN_STEPS:-7000}"
 SFT_STEPS="${SFT_STEPS:-255}"
 RL_TOKENS="${RL_TOKENS:-2.5e6}"        # per family: math and code
+SKIP_DATA="${SKIP_DATA:-}"             # tests only, see above
 mkdir -p "$NANOCHAT_BASE_DIR"
 
 # Python environment (uv)
@@ -52,9 +54,11 @@ echo "experiment.sh | commit $(git log -1 --oneline 2>/dev/null) | base dir $NAN
 
 # -----------------------------------------------------------------------------
 # Step 1: data (only the sources in the lineage of the submitted model; 'fineweb' is the tokenizer's source)
+if [ -z "$SKIP_DATA" ]; then
 python -m scripts.prepare_data --config configs/data/phase2.json \
     --only fineweb,fineweb10,finemath12,codeparrot10,gsm8k,mbpp,metamathqa,tinygsm_xl
 python -m scripts.prepare_data --rl
+fi
 
 # Step 2: tokenizer (fixed, trained on the source 'fineweb')
 python -m scripts.tok_train
