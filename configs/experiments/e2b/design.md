@@ -18,7 +18,7 @@ Increased code specialization improves programming performance, potentially at t
 - GSM8K : Decrease
 - TinyGSM : Decrease
 - MetaMathQA : Exclude
-- SmolTalk : Exclude
+- SmolTalk : Decrease
 
 
 **References : E0 and E2**
@@ -66,7 +66,7 @@ all entries (user questions) start more or less with this statement : "Write a P
 - Complexity: Low
 - Diversity: Low
 - Code relevance: Medium
-- Proposed change: Maintain
+- Proposed change: Decrease
 
 ### GSM8K
 
@@ -89,7 +89,7 @@ natural language primary school math questions. small to medium lengthed. not re
 - Complexity: Low
 - Diversity: Low
 - Code relevance: Low
-- Proposed change: Decrease
+- Proposed change: Remains Excluded
 
 
 
@@ -107,3 +107,22 @@ small talk between user and assistant. Contents range from "summarize this text"
 
 #### Observation :
 data too mixed, often not related to code or math. Examples are long => consume more training budget without great learning benefit.
+
+
+
+### Mixture
+
+- Magicoder: Significantly increase (0.67 -> 1.45)
+- MBPP: Increase (8 -> 17)
+- GSM8K: Decrease (4 -> 0.5)
+- TinyGSM: Decrease (1 -> 0.4)
+- MetaMathQA: Remains excluded
+- SmolTalk: Significantly decrease (0.5 -> 0.05)
+
+**References: E0 and E2**
+
+Computational target: 85 SFT steps.
+
+Candidate selection: Sufficient simulated packed rows for 85 steps, preferably with a small margin.
+
+Selected candidate: 87 estimated natural optimization steps, capped at 85 during training.

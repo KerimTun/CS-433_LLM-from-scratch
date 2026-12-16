@@ -1,0 +1,17 @@
+data/sft/gsm8k/manifest.json: OK
+data/sft/gsm8k/train.jsonl: OK
+data/sft/gsm8k/val.jsonl: OK
+data/sft/magicoder/manifest.json: OK
+data/sft/magicoder/train.jsonl: OK
+data/sft/magicoder/val.jsonl: OK
+data/sft/mbpp/manifest.json: OK
+data/sft/mbpp/train.jsonl: OK
+data/sft/mbpp/val.jsonl: OK
+data/sft/smoltalk/manifest.json: OK
+data/sft/smoltalk/train.jsonl: OK
+data/sft/smoltalk/val.jsonl: OK
+data/sft/tinygsm/manifest.json: OK
+data/sft/tinygsm/train.jsonl: OK
+data/sft/tinygsm/val.jsonl: OK
+tokenizer/token_bytes.pt: OK
+tokenizer/tokenizer.pkl: OK

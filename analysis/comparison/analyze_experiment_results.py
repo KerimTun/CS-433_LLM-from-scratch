@@ -29,7 +29,31 @@ RUNS = {
         "e1b_half_run2": "e1b_half_run2/results.json",
         "e1b_half_run3": "e1b_half_run3/results.json",
     },
-    "E2": {"e2_code": "e2_code/evaluation.json"},
+    "E2": {
+        "e2_code": "e2_code/evaluation.json",
+        "e2_code_run2": "e2_code_run2/evaluation.json",
+        "e2_code_run3": "e2_code_run3/evaluation.json",
+    },
+    "E2b": {
+        "e2b_code": "e2b_code/evaluation.json",
+        "e2b_code_run2": "e2b_code_run2/evaluation.json",
+        "e2b_code_run3": "e2b_code_run3/evaluation.json",
+    },
+    "E3": {
+        "e3_mathcode": "e3_mathcode/results.json",
+        "e3_mathcode_run2": "e3_mathcode_run2/results.json",
+        "e3_mathcode_run3": "e3_mathcode_run3/results.json",
+    },
+    "E4": {
+        "e4_tinygsm": "e4_tinygsm/results.json",
+        "e4_tinygsm_run2": "e4_tinygsm_run2/results.json",
+        "e4_tinygsm_run3": "e4_tinygsm_run3/results.json",
+    },
+    "E5": {
+        "e5_hybrid": "e5_hybrid/results.json",
+        "e5_hybrid_run2": "e5_hybrid_run2/results.json",
+        "e5_hybrid_run3": "e5_hybrid_run3/results.json",
+    },
 }
 SUBSETS = {
     "mbpp": ("code/mbpp_easy", 91),
@@ -152,9 +176,13 @@ def make_figures(rows, groups, folder):
         ax.grid(axis="y", alpha=0.25)
         ax.set_axisbelow(True)
         fig.text(0.5, 0.015, "Bars: means; dots: recorded runs; error bars: sample SD. "
-                 "E2 (n=1): SD unavailable.", ha="center", fontsize=9)
+                 "Three recorded runs per configuration.", ha="center", fontsize=9)
         fig.tight_layout(rect=(0, 0.05, 1, 1))
-        fig.savefig(folder / filename, dpi=200, bbox_inches="tight")
+        fig.savefig(folder / filename, dpi=300, bbox_inches="tight")
+        fig.savefig(
+            folder / Path(filename).with_suffix(".pdf"),
+            bbox_inches="tight"
+        )
         plt.close(fig)
 
     # Figure 1: final score by experiment, with individual recorded scores.
@@ -176,7 +204,7 @@ def make_figures(rows, groups, folder):
         (list(SUBSETS), "Individual benchmark scores", "03_subset_scores.png"),
     ]:
         fig, ax = plt.subplots(figsize=(10, 5.5))
-        width = 0.18
+        width = min(0.18, 0.8 / len(groups))
         for i, group in enumerate(groups):
             label = group["experiment"]
             positions = [j + (i - (len(groups)-1)/2) * width for j in range(len(metrics))]

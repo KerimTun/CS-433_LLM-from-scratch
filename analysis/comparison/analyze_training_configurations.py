@@ -13,11 +13,14 @@ import math
 import re
 from pathlib import Path
 
+if __package__:
+    from .analyze_experiment_results import RUNS as EVAL_RUNS
+else:
+    from analyze_experiment_results import RUNS as EVAL_RUNS
+
 RUNS = {
-    'E0': ['e0_baseline', 'e0_rerun', 'e0_rerun2'],
-    'E1': ['e1_math', 'e1_math_run2', 'e1_math_run3'],
-    'E1b': ['e1b_half', 'e1b_half_run2', 'e1b_half_run3'],
-    'E2': ['e2_code'],
+    group: list(runs)
+    for group, runs in EVAL_RUNS.items()
 }
 LR_KEYS = ('embedding_lr', 'unembedding_lr', 'matrix_lr')
 LOAD = re.compile(r'Loading model from (.+?/base_checkpoints/([^/\s]+)) with step (\d+)')
@@ -43,7 +46,11 @@ def mixture(text):
 
 
 def metadata_path(raw, run):
-    candidates = [raw / 'checkpoint_metadata' / run / 'meta_000085.json', raw / run / 'metadata.json']
+    candidates = [
+        raw / 'checkpoint_metadata' / run / 'meta_000085.json',
+        raw / run / 'metadata.json',
+        raw / run / 'checkpoint_meta' / 'meta_000085.json',
+    ]
     return next((p for p in candidates if p.is_file()), None)
 
 
@@ -73,7 +80,7 @@ def inspect(raw, group, run, parent, ref_eval):
     if not mix_pairs:
         raise ValueError(f'{run}: cannot parse mixture')
     log_mix = {k: float(v) for k, v in mix_pairs}
-    ev_path = raw / ('official/' + run + '.json' if group == 'E0' else run + ('/evaluation.json' if group == 'E2' else '/results.json'))
+    ev_path = raw / EVAL_RUNS[group][run]
     ev = read_json(ev_path)
     b = ev['budget']
     mp = metadata_path(raw, run)
@@ -186,9 +193,13 @@ def main():
     ref = read_json(raw / 'official/e0_baseline.json')
     records = [inspect(raw, group, run, parent, ref) for group, runs in RUNS.items() for run in runs]
     configs, computes, schedules = zip(*records)
-    reference = schedules[-1]
+    reference_index = next(
+        i for i, config in enumerate(configs)
+        if config['run'] == 'e2_code'
+    )
+    reference = schedules[reference_index]
     for config, schedule in zip(configs, schedules):
-        full = config['full_step_log'] and configs[-1]['full_step_log']
+        full = config['full_step_log'] and configs[reference_index]['full_step_log']
         config['rounded_lrm_matches_E2'] = schedule == reference if full else None
         config['lrm_difference_steps'] = ','.join(str(s) for s in sorted(set(schedule) | set(reference)) if schedule.get(s) != reference.get(s)) if full else ''
     for group in RUNS:

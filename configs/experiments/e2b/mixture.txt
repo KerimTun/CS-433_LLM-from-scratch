@@ -1,0 +1,1 @@
+gsm8k:0.5,mbpp:17,tinygsm:0.4,magicoder:1.45,smoltalk:0.05

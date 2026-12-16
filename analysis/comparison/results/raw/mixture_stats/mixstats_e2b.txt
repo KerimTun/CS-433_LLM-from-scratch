@@ -1,0 +1,114 @@
+NANOCHAT_BASE_DIR=/scratch/tuncelli/cs433_storage/nanochat_e2b_quantitative | rows of 1025 tokens, 512 per step (524,288 tokens), micro-batches of 32
+  tokenized gsm8k: 7,100 conversations in 1s
+  tokenized magicoder: 37,784 conversations in 11s
+  tokenized mbpp: 446 conversations in 0s
+  tokenized smoltalk: 46,000 conversations in 19s
+  tokenized tinygsm: 21,000 conversations in 2s
+
+=== REFERENCE: gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1
+  source             convs       tokens   share   supervised  tok/conv
+  mbpp               3,568      570,880    1.3%      345,472       160
+  smoltalk          46,000   32,962,018   75.5%   25,921,266       717
+  gsm8k             28,400    5,043,972   11.5%    2,963,628       178
+  tinygsm           21,000    5,094,783   11.7%    3,623,912       243
+  total             98,968   43,671,653           32,854,278
+  packed rows: 43,211 (1.4% padding) -> one full pass = 85 steps
+  OK for --num-iterations=85: the run sees ~100% of this mixture, same shares (the mixture is shuffled)
+
+=== mixture 1: gsm8k:4,mbpp:8,tinygsm:1,smoltalk:0.5,magicoder:0.67
+  source             convs       tokens   share   supervised  tok/conv
+  tinygsm           21,000    5,094,783   11.4%    3,623,912       243
+  gsm8k             28,400    5,043,972   11.3%    2,963,628       178
+  smoltalk          23,000   16,538,924   37.2%   13,017,127       719
+  mbpp               3,568      570,880    1.3%      345,472       160
+  magicoder         25,315   17,261,372   38.8%    8,702,011       682
+  total            101,283   44,509,931           28,652,150
+  packed rows: 44,260 (1.9% padding) -> one full pass = 87 steps
+  vs reference: 1.02x the tokens, 87 vs 85 steps
+  OK for --num-iterations=85: the run sees ~98% of this mixture, same shares (the mixture is shuffled)
+
+=== mixture 2: gsm8k:0.5,mbpp:17,tinygsm:0.4,magicoder:1.30,smoltalk:0.05
+  source             convs       tokens   share   supervised  tok/conv
+  magicoder         49,119   33,519,185   85.8%   16,879,305       682
+  tinygsm            8,400    2,034,693    5.2%    1,446,722       242
+  gsm8k              3,550      633,790    1.6%      373,326       179
+  smoltalk           2,300    1,670,138    4.3%    1,313,974       726
+  mbpp               7,582    1,213,120    3.1%      734,128       160
+  total             70,951   39,070,926           20,747,455
+  packed rows: 39,727 (4.1% padding) -> one full pass = 78 steps
+  vs reference: 0.89x the tokens, 78 vs 85 steps
+  TOO SMALL for --num-iterations=85: it ends after 78 steps. Raise the epochs by at least 1.09x
+
+=== mixture 3: gsm8k:0.5,mbpp:17,tinygsm:0.4,magicoder:1.35,smoltalk:0.05
+  source             convs       tokens   share   supervised  tok/conv
+  mbpp               7,582    1,213,120    3.0%      734,128       160
+  magicoder         51,008   34,813,465   86.2%   17,532,786       683
+  tinygsm            8,400    2,034,693    5.0%    1,446,722       242
+  smoltalk           2,300    1,670,138    4.1%    1,313,974       726
+  gsm8k              3,550      633,790    1.6%      373,326       179
+  total             72,840   40,365,206           21,400,936
+  packed rows: 41,200 (4.4% padding) -> one full pass = 81 steps
+  vs reference: 0.92x the tokens, 81 vs 85 steps
+  TOO SMALL for --num-iterations=85: it ends after 81 steps. Raise the epochs by at least 1.05x
+
+=== mixture 4: gsm8k:0.5,mbpp:17,tinygsm:0.4,magicoder:1.40,smoltalk:0.05
+  source             convs       tokens   share   supervised  tok/conv
+  magicoder         52,897   36,086,914   86.7%   18,185,798       682
+  tinygsm            8,400    2,034,693    4.9%    1,446,722       242
+  mbpp               7,582    1,213,120    2.9%      734,128       160
+  smoltalk           2,300    1,670,138    4.0%    1,313,974       726
+  gsm8k              3,550      633,790    1.5%      373,326       179
+  total             74,729   41,638,655           22,053,948
+  packed rows: 42,654 (4.8% padding) -> one full pass = 84 steps
+  vs reference: 0.95x the tokens, 84 vs 85 steps
+  TOO SMALL for --num-iterations=85: it ends after 84 steps. Raise the epochs by at least 1.01x
+
+=== mixture 5: gsm8k:0.5,mbpp:17,tinygsm:0.4,magicoder:1.45,smoltalk:0.05
+  source             convs       tokens   share   supervised  tok/conv
+  magicoder         54,786   37,371,375   87.1%   18,830,562       682
+  mbpp               7,582    1,213,120    2.8%      734,128       160
+  gsm8k              3,550      633,790    1.5%      373,326       179
+  smoltalk           2,300    1,670,138    3.9%    1,313,974       726
+  tinygsm            8,400    2,034,693    4.7%    1,446,722       242
+  total             76,618   42,923,116           22,698,712
+  packed rows: 44,107 (5.1% padding) -> one full pass = 87 steps
+  vs reference: 0.98x the tokens, 87 vs 85 steps
+  OK for --num-iterations=85: the run sees ~98% of this mixture, same shares (the mixture is shuffled)
+
+=== mixture 6: gsm8k:0.5,mbpp:17,tinygsm:0.4,magicoder:1.50,smoltalk:0.05
+  source             convs       tokens   share   supervised  tok/conv
+  magicoder         56,676   38,665,481   87.4%   19,483,232       682
+  mbpp               7,582    1,213,120    2.7%      734,128       160
+  tinygsm            8,400    2,034,693    4.6%    1,446,722       242
+  gsm8k              3,550      633,790    1.4%      373,326       179
+  smoltalk           2,300    1,670,138    3.8%    1,313,974       726
+  total             78,508   44,217,222           23,351,382
+  packed rows: 45,575 (5.3% padding) -> one full pass = 89 steps
+  vs reference: 1.01x the tokens, 89 vs 85 steps
+  OK for --num-iterations=85: the run sees ~96% of this mixture, same shares (the mixture is shuffled)
+
+=== mixture 7: gsm8k:0.5,mbpp:17,tinygsm:0.4,magicoder:1.55,smoltalk:0.05
+  source             convs       tokens   share   supervised  tok/conv
+  smoltalk           2,300    1,670,138    3.7%    1,313,974       726
+  magicoder         58,565   39,949,434   87.8%   20,137,587       682
+  gsm8k              3,550      633,790    1.4%      373,326       179
+  tinygsm            8,400    2,034,693    4.5%    1,446,722       242
+  mbpp               7,582    1,213,120    2.7%      734,128       160
+  total             80,397   45,501,175           24,005,737
+  packed rows: 47,053 (5.7% padding) -> one full pass = 92 steps
+  vs reference: 1.04x the tokens, 92 vs 85 steps
+  OK for --num-iterations=85: the run sees ~92% of this mixture, same shares (the mixture is shuffled)
+
+=== mixture 8: gsm8k:0.5,mbpp:17,tinygsm:0.4,magicoder:2.35,smoltalk:0.05
+  source             convs       tokens   share   supervised  tok/conv
+  magicoder         88,792   60,601,369   91.6%   30,531,768       683
+  smoltalk           2,300    1,670,138    2.5%    1,313,974       726
+  tinygsm            8,400    2,034,693    3.1%    1,446,722       242
+  gsm8k              3,550      633,790    1.0%      373,326       179
+  mbpp               7,582    1,213,120    1.8%      734,128       160
+  total            110,624   66,153,110           34,399,918
+  packed rows: 70,498 (8.5% padding) -> one full pass = 138 steps
+  vs reference: 1.51x the tokens, 138 vs 85 steps
+  OK for --num-iterations=85: the run sees ~62% of this mixture, same shares (the mixture is shuffled)
+
+Reference estimate: 85 steps vs the real E0 run: 85 steps (match)
