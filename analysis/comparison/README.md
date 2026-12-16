@@ -48,22 +48,12 @@ recipes and simulation reports.
 
 ## Storage organization
 
-Original shared experimental evidence:
+The final Phase 1 quantitative results and the original
+evidence required to reproduce them are committed under:
 
-    /work/cs-433/team_mlck/results/
+    analysis/comparison/results/
 
-Historical comparison snapshot:
-
-    /work/cs-433/team_mlck/analysis_snapshots/2026-12-07/
-
-Proposed final comparison snapshot destination:
-
-    /work/cs-433/team_mlck/analysis_snapshots/2026-12-14/
-
-The final destination is valid only after publication and
-checksum verification.
-
-The consolidated workspace contains:
+This directory contains:
 
     raw/
         checkpoint_metadata/
@@ -86,38 +76,50 @@ The consolidated workspace contains:
 
     ANALYSIS_COMMIT.txt
 
-The historical processed/mixture_stats.txt file is an analysis
-input and must be retained despite its directory name.
+ANALYSIS_COMMIT.txt identifies the original analysis revision.
 
-The comparison archive does not contain model weights, prepared
-datasets or Python virtual environments.
+The historical processed/mixture_stats.txt file is an
+analysis input and must be retained.
 
-## Restore the comparison workspace
+The committed evidence includes the required evaluation
+records, training logs, checkpoint metadata and recorded
+mixture simulations. Eight report-ready PDF figures are
+also included.
 
-Use the published snapshot location supplied by the experiment
-owner. On Kuma, after the December 14 snapshot is published:
+Model weights, prepared datasets, generated model responses,
+redundant PNG figures and virtual environments are excluded.
 
-    export SNAPSHOT=/work/cs-433/team_mlck/analysis_snapshots/2026-12-14
+## Historical archives
 
-Verify the archive:
+Original shared experimental evidence:
 
-    (
-        cd "$SNAPSHOT" &&
-        sha256sum -c SHA256SUMS
-    )
+    /work/cs-433/team_mlck/results/
 
-Create a new private workspace and extract:
+Historical December 7 comparison snapshot:
 
-    export COMPARISON="$(mktemp -d "$HOME/cs433_comparison.XXXXXX")"
+    /work/cs-433/team_mlck/analysis_snapshots/2026-12-07/
 
-    tar -xzf "$SNAPSHOT/phase1_comparison.tar.gz" \
-        -C "$COMPARISON"
+The more comprehensive December 14 comparison archive was
+distributed directly to team members after publication to
+shared storage failed because of the course storage quota.
 
-Use a repository checkout containing the commit identified by:
+These historical archives remain useful for additional
+investigation, but are not required for the consolidated
+quantitative analysis.
 
-    cat "$COMPARISON/ANALYSIS_COMMIT.txt"
+## Prepare the comparison workspace
 
-Do not switch branches in a checkout with uncommitted changes.
+From the repository root:
+
+    export COMPARISON="$PWD/analysis/comparison/results"
+
+No cluster access, private archive, GPU allocation or
+additional model training is required.
+
+To regenerate results without modifying the committed files:
+
+    export COMPARISON="$(mktemp -d)"
+    cp -a analysis/comparison/results/. "$COMPARISON/"
 
 ## Reproduce the numerical analysis
 
@@ -137,8 +139,13 @@ From the repository root, using Python 3.12:
 Run these in order: the mixture analysis depends on the
 configuration audit CSV.
 
-These commands replace generated comparison CSVs in the
-restored private workspace, not the shared source archives.
+These commands regenerate the five comparison CSVs in
+the selected comparison workspace.
+
+On December 16, 2026, all five CSVs were regenerated
+using only the curated repository-local evidence and
+matched the original verified December 14 archive
+byte-for-byte.
 
 ## Reproduce the figures
 
@@ -308,6 +315,12 @@ expectations explicitly.
 Do not silently mix experiments with different evaluation
 suites, score definitions or training budgets.
 
-Store large model artifacts and generated analysis outputs
-outside Git. Commit analysis code, configurations and
-reproduction documentation.
+Store large model artifacts, prepared datasets and
+unnecessary generated outputs outside Git.
+
+Commit analysis code, configurations, reproduction
+documentation and the curated evidence required to
+reproduce reported quantitative results.
+
+The committed Phase 1 results directory is a deliberate
+exception to the general exclusion of generated results.

@@ -1,0 +1,89 @@
+{
+  "step": 85,
+  "val_bpb": 0.2652433827332061,
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 12,
+    "n_head": 6,
+    "n_kv_head": 6,
+    "n_embd": 768,
+    "window_pattern": "L"
+  },
+  "user_config": {
+    "run": "dummy",
+    "device_type": "",
+    "source": "base",
+    "model_tag": "d12_shared",
+    "model_step": null,
+    "output_tag": "e3_mathcode",
+    "load_optimizer": 1,
+    "num_iterations": 85,
+    "max_seq_len": null,
+    "device_batch_size": 32,
+    "batch_size": null,
+    "embedding_lr": null,
+    "unembedding_lr": null,
+    "matrix_lr": null,
+    "init_lr_frac": 0.8,
+    "warmup_ratio": 0.0,
+    "warmdown_ratio": 0.5,
+    "final_lr_frac": 0.0,
+    "eval_every": 200,
+    "eval_tokens": 5242880,
+    "val_every": -1,
+    "val_max_problems": 400,
+    "val_suite": "data/val",
+    "save_every": 25,
+    "mixture": "gsm8k:4,mbpp:8,tinygsm:1,metamathqa:0.45,magicoder:0.4"
+  },
+  "max_seq_len": 1024,
+  "device_batch_size": 32,
+  "batch_size": 512,
+  "total_batch_size": 524288,
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "ef9d2a169fe4460e88755f91ade5eb50",
+        "stage": "base_train",
+        "flops": 1.0224174872553062e+18,
+        "finished_at": "2026-11-30T11:37:14+00:00",
+        "run": "dummy",
+        "model_tag": "d12_shared",
+        "step": 2520,
+        "tokens": 1321205760,
+        "mixture": {
+          "fineweb": 1.0
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98"
+          }
+        }
+      },
+      {
+        "uid": "c65ccb0204e84f10b138e3d7c1f341b9",
+        "stage": "sft",
+        "flops": 3.448630413361152e+16,
+        "finished_at": "2026-12-10T11:06:14+00:00",
+        "run": "dummy",
+        "model_tag": "e3_mathcode",
+        "step": 85,
+        "tokens": 44564480,
+        "mixture": "gsm8k:4,mbpp:8,tinygsm:1,metamathqa:0.45,magicoder:0.4",
+        "parent": "base:d12_shared:None",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm": "43de51a8a38ac33bfb14b5d566c893bc031a7ac620902ba3e3d7d7c81ec7f29a",
+            "metamathqa": "1fdb072cdec5bb5d8d6828afb5f072eff7a1534bb000bea9e7466200befcc579",
+            "magicoder": "bd343186f6f0b3fc79b635a5477bd30f25e3c72a57829f75343e7dfcc6eb301d"
+          }
+        }
+      }
+    ],
+    "train_flops": 1.0569037913889178e+18
+  }
+}
