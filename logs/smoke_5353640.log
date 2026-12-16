@@ -1,0 +1,44 @@
+Resolved 152 packages in 193ms
+Checked 92 packages in 261ms
+experiment.sh | commit 4909a7a runs/experiment.sh | base dir /scratch/diongue/nanochat_smoke | NPROC=1 | mer 16 déc 2026 17:45:21 CET
+=== pretrain source 'fineweb': {'registry': 'fineweb', 'num_shards': 4}
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/home/diongue/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+  File "/home/diongue/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/multiprocessing/pool.py", line 51, in starmapstar
+    return list(itertools.starmap(args[0], args[1]))
+  File "/home/diongue/CS-433_LLM-from-scratch/scripts/prepare_data.py", line 119, in download
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+  File "/home/diongue/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/os.py", line 215, in makedirs
+    makedirs(head, exist_ok=exist_ok)
+  File "/home/diongue/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/os.py", line 215, in makedirs
+    makedirs(head, exist_ok=exist_ok)
+  File "/home/diongue/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/os.py", line 215, in makedirs
+    makedirs(head, exist_ok=exist_ok)
+  File "/home/diongue/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/os.py", line 225, in makedirs
+    mkdir(name, mode)
+OSError: [Errno 28] No space left on device: '/scratch/diongue/nanochat_smoke/raw'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/diongue/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/diongue/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/diongue/CS-433_LLM-from-scratch/scripts/prepare_data.py", line 246, in <module>
+    manifests = build_config(config, only=set(args.only.split(",")) if args.only else None,
+  File "/home/diongue/CS-433_LLM-from-scratch/scripts/prepare_data.py", line 204, in build_config
+    parts, to_doc = pretrain_parts(name, spec, num_workers)
+  File "/home/diongue/CS-433_LLM-from-scratch/scripts/prepare_data.py", line 162, in pretrain_parts
+    paths = download_all(urls, raw_dir, num_workers)
+  File "/home/diongue/CS-433_LLM-from-scratch/scripts/prepare_data.py", line 141, in download_all
+    ok = pool.starmap(download, list(zip(urls, paths)))
+  File "/home/diongue/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/multiprocessing/pool.py", line 375, in starmap
+    return self._map_async(func, iterable, starmapstar, chunksize).get()
+  File "/home/diongue/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/multiprocessing/pool.py", line 774, in get
+    raise self._value
+OSError: [Errno 28] No space left on device: '/scratch/diongue/nanochat_smoke/raw'

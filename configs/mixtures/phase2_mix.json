@@ -1,0 +1,4 @@
+{
+  "comment": "Phase 2, ablation B: domain-targeted mixture. Half the score is math, half is Python code, but general web text keeps the language ability that SFT builds on. Token proportions (before packing).",
+  "sources": {"fineweb10": 0.55, "finemath12": 0.25, "codeparrot10": 0.20}
+}

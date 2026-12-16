@@ -1,0 +1,19 @@
+{
+  "comment": "Phase 2 (full-budget lineage). Everything from team.json is kept IDENTICAL (same names, same specs: the tokenizer, d12_shared and E0-E5 depend on them). New sources only under new names. Sizing: a d12 at ~7,000 steps x 524,288 tokens = 3.67B training tokens, i.e. ~5.6B document tokens before best-fit packing crops (~35% measured on d12_shared). Every new source has more than enough data for one epoch at its mixture weight.",
+  "pretrain": {
+    "fineweb":     {"registry": "fineweb", "num_shards": 4},
+    "fineweb10":   {"registry": "fineweb", "num_shards": 10, "notes": "first 10 of 15 FineWeb files (~7B tokens): includes the 4 files of 'fineweb', so never mix the two"},
+    "finemath12":  {"registry": "finemath", "num_shards": 12, "notes": "FineMath-4+, 12 of 64 files (~1.9B tokens)"},
+    "codeparrot10":{"registry": "codeparrot", "num_shards": 10, "notes": "all 10 files of the CodeParrot-clean parquet export"}
+  },
+  "sft": {
+    "gsm8k":       {"registry": "gsm8k"},
+    "mbpp":        {"registry": "mbpp"},
+    "tinygsm":     {"registry": "tinygsm", "max_docs": 21000},
+    "smoltalk":    {"registry": "smoltalk", "max_docs": 46000},
+    "metamathqa":  {"registry": "metamathqa"},
+    "tinygsm_big": {"registry": "tinygsm", "max_docs": 200000},
+    "magicoder":   {"registry": "magicoder"},
+    "tinygsm_xl":  {"registry": "tinygsm", "max_docs": 600000, "notes": "for a longer SFT (more steps) without repeating TinyGSM"}
+  }
+}

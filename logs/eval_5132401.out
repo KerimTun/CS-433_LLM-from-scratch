@@ -1,0 +1,20 @@
+2026-11-30 14:31:59,284 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+Traceback (most recent call last):
+  File "/home/diongue/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/diongue/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/diongue/CS-433_LLM-from-scratch/scripts/evaluate.py", line 217, in <module>
+    main()
+  File "/home/diongue/CS-433_LLM-from-scratch/scripts/evaluate.py", line 178, in main
+    model, tokenizer, meta = load_model_spec(model_spec, device, phase="eval")
+  File "/home/diongue/CS-433_LLM-from-scratch/nanochat/checkpoint_manager.py", line 207, in load_model_spec
+    return load_model(parts[0], device, phase=phase, model_tag=parts[1], step=step)
+  File "/home/diongue/CS-433_LLM-from-scratch/nanochat/checkpoint_manager.py", line 172, in load_model
+    return load_model_from_dir(checkpoints_dir, *args, **kwargs)
+  File "/home/diongue/CS-433_LLM-from-scratch/nanochat/checkpoint_manager.py", line 157, in load_model_from_dir
+    step = find_last_step(checkpoint_dir)
+  File "/home/diongue/CS-433_LLM-from-scratch/nanochat/checkpoint_manager.py", line 140, in find_last_step
+    checkpoint_files = [f for f in os.listdir(checkpoint_dir) if re.search(r'model_(\d+)\.pt$', f)]
+FileNotFoundError: [Errno 2] No such file or directory: '/work/cs-433/team_mlck/nanochat/chatsft_checkpoints/e0_baseline'
+Autodetected device type: cuda

@@ -1,0 +1,14 @@
+{
+  "team": "ml_cool_kids",
+  "sources": [
+    {"name": "fineweb10", "kind": "pretrain", "how_used": "pretraining: 55% of the mixture weight (configs/mixtures/phase2_mix.json), 7000 steps"},
+    {"name": "finemath12", "kind": "pretrain", "how_used": "pretraining: 25% of the mixture weight (configs/mixtures/phase2_mix.json)"},
+    {"name": "codeparrot10", "kind": "pretrain", "how_used": "pretraining: 20% of the mixture weight (configs/mixtures/phase2_mix.json)"},
+    {"name": "gsm8k", "kind": "sft", "how_used": "SFT: 12 repetitions in the mixture gsm8k:12,mbpp:24,tinygsm_xl:0.5,metamathqa:0.9 (255 steps); RL: math problems of the fixed course set, 2.5e6 math tokens"},
+    {"name": "mbpp", "kind": "sft", "how_used": "SFT: 24 repetitions in the same SFT mixture (non-test splits only); RL: code problems of the fixed course set, with tinygsm, 2.5e6 code tokens in total"},
+    {"name": "tinygsm_xl", "kind": "sft", "how_used": "SFT: half of the 600K problems (tinygsm_xl:0.5) in the same SFT mixture"},
+    {"name": "metamathqa", "kind": "sft", "how_used": "SFT: 90% of the source (metamathqa:0.9) in the same SFT mixture"},
+    {"name": "tinygsm", "kind": "rl", "how_used": "RL: code problems of the fixed course set (python_math), with mbpp, 2.5e6 code tokens in total"}
+  ],
+  "notes": "Lineage: d12 pretrained 7000 steps on 55% FineWeb / 25% FineMath-4+ / 20% CodeParrot-clean, SFT 255 steps, short RL (2.5e6 math + 2.5e6 code tokens). No model-based data selection (C_data = 0). All sources built with the standard pipeline (deduplication + decontamination against the evaluation suites). The tokenizer is the fixed course tokenizer, trained on the source 'fineweb' (4 files). make_submission matches notes by source name, so the SFT and RL entries of gsm8k and mbpp share one note describing both uses. Rebuild: NPROC=1 bash runs/experiment.sh"
+}

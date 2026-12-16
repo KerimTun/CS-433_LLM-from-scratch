@@ -1,5 +1,44 @@
 # CS-433 Project 2, Option A: Compute-Limited LLM Training for Math & Code
 
+## Our submission (team ml_cool_kids)
+
+**Final model:** `rl:p2_rl_short_r3`, validation score **29.31** (baseline: 8.87), using **98.29%** of the budget
+B = 3e18 FLOPs. The recipe scores 28.98 ± 0.31 over 3 runs.
+
+| Stage | Recipe | FLOPs | Share of B |
+|---|---|---|---|
+| Pretraining | d12, 7000 steps × 524,288 tokens, mixture 55% FineWeb / 25% FineMath-4+ / 20% CodeParrot ([`configs/mixtures/phase2_mix.json`](configs/mixtures/phase2_mix.json)) | 2.840e18 | 94.67% |
+| SFT | 255 steps, mixture `gsm8k:12,mbpp:24,tinygsm_xl:0.5,metamathqa:0.9` | 1.035e17 | 3.45% |
+| RL | fixed course RL, 2.5e6 math + 2.5e6 code tokens | 5.2e15 | 0.17% |
+| Data selection (C_data) | none: catalog datasets, sizes and mixture weights only | 0 | – |
+
+**Rebuild from scratch** (repository root, about 10 h on one L40S including the data download):
+
+```bash
+NPROC=1 bash runs/experiment.sh            # or NPROC=4 on 4 GPUs
+```
+
+It builds the data ([`configs/data/phase2.json`](configs/data/phase2.json)), trains the tokenizer, pretrains, runs
+SFT and RL, evaluates on `data/val` and packages the model with `make_submission`. A small-scale test of the same
+script: `SKIP_DATA=1 DEPTH=4 PRETRAIN_STEPS=20 SFT_STEPS=5 RL_TOKENS=2e4 TAG=smoke OUT=submission_smoke bash runs/experiment.sh`.
+
+**Where things are**
+
+| Path | Content |
+|---|---|
+| [`runs/experiment.sh`](runs/experiment.sh) | the experiment runner (final recipe) |
+| [`configs/data/`](configs/data), [`configs/mixtures/`](configs/mixtures) | data configs and pretraining mixtures (Phase 1: `team.json`; Phase 2: `phase2*.json`) |
+| `runs/slurm_*.sh` | the Slurm jobs of our experiments (Kuma, 1 GPU each) |
+| [`analysis/comparison/`](analysis/comparison) | Phase 1: comparison of the 8 SFT mixtures (E0–E5, 3 runs each) |
+| [`analysis/pretrain/domain_bpb.py`](analysis/pretrain/domain_bpb.py) | per-domain bits per byte of the pretrained models |
+| [`analysis/evaluation/`](analysis/evaluation) | per-subset scores and error categories (`analyze_eval.py`), figures (`plot_eval.py`) |
+| `results/p2/<run>/result.json` | Phase 2 evaluation results (every number of the report) |
+| [`logs/`](logs) | the job logs of every run |
+
+The rest of this README is the course's original documentation.
+
+---
+
 You get a fixed compute budget, counted in FLOPs, and an empty model. With that budget you train a small
 language model **from scratch**, to score as high as possible on a **hidden** suite of grade-school math and basic
 Python programming problems. Every model is evaluated the same way: one greedy answer per problem.

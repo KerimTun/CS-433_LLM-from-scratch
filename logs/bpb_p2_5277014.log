@@ -1,0 +1,14 @@
+Autodetected device type: cuda
+2026-12-11 13:08:01,867 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-11 13:08:02,252 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/diongue/nanochat_p2/base_checkpoints/d12_shared with step 2520
+2026-12-11 13:08:03,851 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+base:d12_shared              web   (fineweb10): 1.0152 bpb
+base:d12_shared              math  (finemath12): 1.4211 bpb
+base:d12_shared              code  (codeparrot10): 1.5498 bpb
+2026-12-11 13:10:49,340 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/diongue/nanochat_p2/base_checkpoints/d12_p2_web with step 7000
+2026-12-11 13:10:49,701 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+base:d12_p2_web              web   (fineweb10): 0.9764 bpb
+base:d12_p2_web              math  (finemath12): 1.3808 bpb
+base:d12_p2_web              code  (codeparrot10): 1.4872 bpb
+2026-12-11 13:13:33,559 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/diongue/nanochat_p2/base_checkpoints/d12_p2_mix with step 7000
+

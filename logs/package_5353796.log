@@ -1,0 +1,42 @@
+[policy] /scratch/diongue/nanochat_p2/chatrl_checkpoints/p2_rl_short_r3 step 102: 3 ledger stages, 2.949e+18 training FLOPs
+    - base_train: 2.840e+18 FLOPs (d12_p2_mix, step 7000)
+    -        sft: 1.035e+17 FLOPs (p2_long_r3, step 255)
+    -         rl: 5.218e+15 FLOPs (p2_rl_short_r3, step 102)
+Wrote a data card TEMPLATE to /home/diongue/submission/data_card.json: fill in the notes!
+Data: 10 sources in the lineage, C_data = 0.000e+00 FLOPs (see data_manifest.json)
+Budget (inference is fixed and not charged):
+            C_pretrain: 2.840e+18 FLOPs ( 94.67% of budget)
+                 C_SFT: 1.035e+17 FLOPs (  3.45% of budget)
+                  C_RL: 5.218e+15 FLOPs (  0.17% of budget)
+               C_total: 2.949e+18 FLOPs ( 98.29% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+
+Submission written to /home/diongue/submission. Next, dry-run it on the validation suite (score + budget):
+    python -m scripts.evaluate --submission /home/diongue/submission
+2026-12-16 17:53:14,607 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-16 17:53:14,635 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /home/diongue/submission/policy with step 102
+2026-12-16 17:53:15,242 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Model: /home/diongue/submission/policy | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 18.36% | 13s
+  [512/638] running accuracy 35.74% | 27s
+  [638/638] running accuracy 33.23% | 56s
+================================================================================
+              code/mbpp_easy:   4.40%  (n=91)
+            code/python_math:  64.00%  (n=200)
+             math/arithmetic:  15.50%  (n=200)
+             math/gsm8k_easy:  33.33%  (n=147)
+                 family code:  34.20%
+                 family math:  24.42%
+                 FINAL SCORE:  29.31
+--------------------------------------------------------------------------------
+      inference tokens: mean 157 / max 590 per problem (allowance 16,384; inference FLOPs, not charged: 3.52e+10 per problem)
+            C_pretrain: 2.840e+18 FLOPs ( 94.67% of budget)
+                 C_SFT: 1.035e+17 FLOPs (  3.45% of budget)
+                  C_RL: 5.218e+15 FLOPs (  0.17% of budget)
+               C_total: 2.949e+18 FLOPs ( 98.29% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 56s
