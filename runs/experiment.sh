@@ -20,7 +20,7 @@
 #   6. evaluation on the validation suite (data/val), 7. packaging with make_submission.
 # Validation score of this recipe: 28.98 +/- 0.31 over 3 runs (SFT alone: 27.46 +/- 1.31). Runs differ by a few
 # tenths to a point (SFT and RL are not deterministic on GPU).
-# Measured on 1x L40S: data ~2-3 h (download), pretraining ~7 h, SFT ~1 h, RL ~0.5 h, evaluation a few minutes.
+# Measured on 1x L40S: data ~2-3 h (download), pretraining 6.5 h, SFT 14 min, RL 16 min, evaluation 1 min.
 #
 # Testing the runner at small scale (all defaults below are the recipe; only change them for a test):
 #   SKIP_DATA=1 DEPTH=4 PRETRAIN_STEPS=20 SFT_STEPS=5 RL_TOKENS=2e4 TAG=smoke OUT=submission_smoke bash runs/experiment.sh
@@ -83,6 +83,7 @@ $LAUNCH scripts.chat_rl $SEP --source sft --model-tag "$SFT_TAG" --output-tag "$
 mkdir -p results
 $LAUNCH scripts.evaluate $SEP --model "rl:$RL_TAG" --output "results/${RL_TAG}.json"
 
-# Step 7: packaging (then add the how_used / notes fields to $OUT/data_card.json)
-python -m scripts.make_submission --model "rl:$RL_TAG" --runner runs/experiment.sh --out "$OUT"
+# Step 7: packaging, with our data card (how_used notes, team name) from configs/data_card.json
+python -m scripts.make_submission --model "rl:$RL_TAG" --runner runs/experiment.sh \
+    --data-card configs/data_card.json --out "$OUT"
 echo "Done $(date)"
