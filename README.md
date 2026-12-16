@@ -31,7 +31,7 @@ script: `SKIP_DATA=1 DEPTH=4 PRETRAIN_STEPS=20 SFT_STEPS=5 RL_TOKENS=2e4 TAG=smo
 | [`configs/data_card.json`](configs/data_card.json) | our data card notes, used by `make_submission` in the runner |
 | [`configs/data/`](configs/data), [`configs/mixtures/`](configs/mixtures) | data configs and pretraining mixtures (Phase 1: `team.json`; Phase 2: `phase2*.json`) |
 | [`configs/experiments/`](configs/experiments) | the SFT mixtures and design notes of E2 and E2b |
-| `runs/slurm_*.sh` | the Slurm jobs of our experiments (Kuma, 1 GPU each): `slurm_baseline.sh` (shared base + E0), `slurm_e2*.sh` (E2, E2b), `slurm_eval.sh` (Phase 1 evaluations), `slurm_*_phase2.sh` (Phase 2) |
+| `runs/slurm_*.sh` | the Slurm jobs of our experiments (Kuma, 1 GPU each): `slurm_baseline.sh` (shared base + E0), `slurm_phase1_sft.sh` (E1, E1b, E3–E5), `slurm_e2*.sh` (E2, E2b), `slurm_eval.sh` (Phase 1 evaluations), `slurm_*_phase2.sh` (Phase 2) |
 | [`analysis/comparison/`](analysis/comparison) | Phase 1: comparison of the 8 SFT mixtures (E0–E5, 3 runs each), with its results in `results/` |
 | [`analysis/e2/`](analysis/e2), [`analysis/e2b/`](analysis/e2b), [`docs/`](docs) | E2/E2b dataset analysis, the comparison workflow and the team storage layout |
 | [`analysis/pretrain/domain_bpb.py`](analysis/pretrain/domain_bpb.py) | per-domain bits per byte of the pretrained models |
