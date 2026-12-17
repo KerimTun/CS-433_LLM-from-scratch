@@ -36,7 +36,8 @@ script: `SKIP_DATA=1 DEPTH=4 PRETRAIN_STEPS=20 SFT_STEPS=5 RL_TOKENS=2e4 TAG=smo
 | [`analysis/e2/`](analysis/e2), [`analysis/e2b/`](analysis/e2b), [`docs/`](docs) | E2/E2b dataset analysis, the comparison workflow and the team storage layout |
 | [`analysis/pretrain/domain_bpb.py`](analysis/pretrain/domain_bpb.py) | per-domain bits per byte of the pretrained models |
 | [`analysis/evaluation/`](analysis/evaluation) | per-subset scores and error categories (`analyze_eval.py`), figures (`plot_eval.py`) |
-| `results/p2/<run>/result.json` | Phase 2 evaluation results (every number of the report) |
+| `results/p2/<run>/result.json` | Phase 2 evaluation results of the E5 lineage (pretraining mixtures, SFT, RL) |
+| [`report/scripts/data.py`](report/scripts/data.py) | per-run scores used in the report, including the Phase 2 E4 runs (`P2`), whose result files stay on Kuma in `/scratch/yassin/results_p2/` |
 | [`logs/`](logs) | the job logs of every run |
 
 The rest of this README is the course's original documentation.
