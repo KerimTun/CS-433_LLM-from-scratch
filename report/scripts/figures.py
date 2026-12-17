@@ -7,9 +7,9 @@ plt.rcParams.update({'font.size': 8, 'axes.labelsize': 8, 'xtick.labelsize': 8, 
                      'legend.fontsize': 7.5, 'font.family': 'DejaVu Sans', 'axes.spines.top': False, 'axes.spines.right': False})
 W = 3.45
 # ---- Figure 1: final score per Phase 1 experiment
-order = ["E0","E1b","E1","E2","E3","E4","E5"]
+order = ["E0","E1b","E1","E2","E2b","E3","E4","E5"]
 lab = {e: e for e in order}
-col = {"E0":"#8c8c8c","E1b":"#7fa7d6","E1":"#2f6db3","E2":"#d9a35b","E3":"#c0703a","E4":"#2e8b57","E5":"#1b5e3a"}
+col = {"E0":"#8c8c8c","E1b":"#7fa7d6","E1":"#2f6db3","E2":"#d9a35b","E2b":"#e8c48f","E3":"#c0703a","E4":"#2e8b57","E5":"#1b5e3a"}
 fig, ax = plt.subplots(figsize=(W, 1.95))
 for i, e in enumerate(order):
     f = [r[4] for r in P1[e]]

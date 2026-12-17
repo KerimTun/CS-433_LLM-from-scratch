@@ -26,7 +26,7 @@
 \begin{abstract}
 We train a 110M-parameter language model from scratch with a budget of $3\times10^{18}$ FLOPs and try to make it as
 good as possible on grade-school math and simple Python problems. Most of our work is about one question: what data
-should the model see during supervised fine-tuning (SFT)? We compared seven SFT mixtures at the same compute, three
+should the model see during supervised fine-tuning (SFT)? We compared eight SFT mixtures at the same compute, three
 runs each, all on the same pretrained model. Just replacing the general chat data of the baseline by math data
 already doubles the score (6.26 to 13.83 on the validation set), and this uses only 1.15\% of the budget. We found
 that the way the math answers are written matters a lot. With the same number of training tokens, math solved in
@@ -49,7 +49,7 @@ do with the benchmarks. SFT is cheap, and it is the stage where the model learns
 Other work also shows that small models profit a lot from targeted data~\cite{gunasekar2023textbooks,liu2023tinygsm}.
 So we decided to focus on the \textbf{SFT data}. In this report we:
 \begin{itemize}
-\item compare seven SFT mixtures (E0--E5) on the same pretrained model with the same compute, three runs each, and
+\item compare eight SFT mixtures (E0--E5) on the same pretrained model with the same compute, three runs each, and
 with a decision rule that we fixed in advance (Section~\ref{sec:p1}). We broke this rule once, for E5, and we explain
 why in Section~\ref{sec:mix};
 \item show that the answer format of the math data is what creates the trade-off between code and math: two mixtures
@@ -115,7 +115,7 @@ both at equal compute. Training on a benchmark's format can also inflate its sco
 \begin{table*}[t]
 \centering
 \caption{Phase 1 ablations: same base model (\texttt{d12\_shared}), 85 SFT steps, $C_\text{total}=35.23\%$ of $B$ for every run.
-Validation accuracy (\%), mean{\scriptsize$\pm$SD} over $n$ runs. Every mixture also contains \texttt{gsm8k:4,mbpp:8} (12.8\% of
+Validation accuracy (\%), mean{\scriptsize$\pm$SD} over $n$ runs. Every mixture except E2b also contains \texttt{gsm8k:4,mbpp:8} (12.8\% of
 tokens); shares are of tokens. Code $=$ mean of MBPP and PyMath, Math $=$ mean of Arith.\ and GSM8K, Final $=$ mean of Code and Math.}
 \label{tab:p1}
 \footnotesize
@@ -127,7 +127,8 @@ tokens); shares are of tokens. Code $=$ mean of MBPP and PyMath, Math $=$ mean o
 E0 & baseline recipe & SmolTalk chat 75.5\% & 3 & \pmsd{0.7}{0.6} & \pmsd{17.5}{2.0} & \pmsd{2.5}{1.3} & \pmsd{4.3}{0.4} & \pmsd{9.1}{1.3} & \pmsd{3.4}{0.8} & \pmsd{\textbf{6.26}}{0.43}\\
 E1b & half the chat $\to$ text math & MetaMathQA 56.1\%, chat 21.1\% & 3 & \pmsd{0.0}{0.0} & \pmsd{20.7}{3.9} & \pmsd{4.7}{0.8} & \pmsd{11.6}{1.2} & \pmsd{10.3}{1.9} & \pmsd{\textbf{8.1}}{0.4} & \pmsd{\textbf{9.22}}{1.10}\\
 E1 & all chat $\to$ text math & MetaMathQA 75.6\% & 3 & \pmsd{0.4}{0.6} & \pmsd{27.3}{1.0} & \pmsd{3.5}{2.3} & \pmsd{\textbf{11.8}}{1.0} & \pmsd{13.9}{0.8} & \pmsd{7.7}{1.0} & \pmsd{\textbf{10.75}}{0.09}\\
-E2 & half the chat $\to$ general code & SmolTalk 37.2\%, Magicoder 38.8\% & 1 & 1.1 & 21.5 & 1.5 & 1.4 & 11.3 & 1.4 & \textbf{6.36}\\
+E2 & half the chat $\to$ general code & SmolTalk 37.2\%, Magicoder 38.8\% & 3 & \pmsd{1.1}{0.0} & \pmsd{20.2}{1.3} & \pmsd{1.5}{0.0} & \pmsd{2.0}{0.7} & \pmsd{10.6}{0.6} & \pmsd{1.8}{0.3} & \pmsd{\textbf{6.20}}{0.25}\\
+E2b & code-heavy (after E5 was chosen) & Magicoder 87.1\% (MBPP$\times$17, GSM8K$\times$0.5) & 3 & \pmsd{0.0}{0.0} & \pmsd{11.3}{1.2} & \pmsd{1.5}{0.0} & \pmsd{2.5}{0.4} & \pmsd{5.7}{0.6} & \pmsd{2.0}{0.2} & \pmsd{\textbf{3.84}}{0.25}\\
 E3 & text math $+$ general code & MetaMathQA 53.1\%, Magicoder 23.0\% & 3 & \pmsd{0.4}{0.6} & \pmsd{23.0}{3.5} & \pmsd{3.0}{0.9} & \pmsd{8.8}{1.2} & \pmsd{11.7}{1.9} & \pmsd{5.9}{0.9} & \pmsd{\textbf{8.80}}{0.64}\\
 E4 & math answered in Python & TinyGSM 87.4\% & 3 & \pmsd{\textbf{1.5}}{0.6} & \pmsd{37.8}{0.8} & \pmsd{\textbf{7.3}}{0.8} & \pmsd{5.0}{0.4} & \pmsd{19.7}{0.1} & \pmsd{6.2}{0.2} & \pmsd{\textbf{12.91}}{0.11}\\
 E5 & hybrid: Python $+$ text math & TinyGSM 53.1\%, MetaMathQA 34.7\% & 3 & \pmsd{0.0}{0.0} & \pmsd{\textbf{43.5}}{1.8} & \pmsd{1.8}{0.3} & \pmsd{10.0}{0.8} & \pmsd{\textbf{21.8}}{0.9} & \pmsd{5.9}{0.5} & \pmsd{\textbf{13.83}}{0.27}\\
@@ -148,7 +149,7 @@ E5 & hybrid: Python $+$ text math & TinyGSM 53.1\%, MetaMathQA 34.7\% & 3 & \pms
   \vspace{-3mm}
 \end{figure}
 
-Table~\ref{tab:p1} and Fig.~\ref{fig:p1} show the results of the seven mixtures. Our E0 is the baseline recipe with
+Table~\ref{tab:p1} and Fig.~\ref{fig:p1} show the results of the eight mixtures. Our E0 is the baseline recipe with
 exactly the same data, number of steps and FLOPs, but it gets 6.26 instead of the 8.87 of the handout (one run on an
 A100). Almost all of the difference is on python\_math (17.5 vs 26.0), and on this subset one problem is already 0.5
 points. Because of this we always compare to our own E0, trained on the same pretrained model, GPU and code.
@@ -167,7 +168,9 @@ coming almost only from python\_math).
 Magicoder has tasks like writing classes, using APIs or small games, which are quite far from the short functions of
 the benchmarks. In our runs it behaves like chat data. E3 (53\% math, 23\% Magicoder) is close to E1b (56\% math, 21\%
 chat) and 2 points below E1, and it is worse on both code and math. Only half of the Magicoder tokens are trained on
-(the prompts are long), and E3 is worse on GSM8K than E1b with a similar share of math (8.8 vs 11.6). E2 (chat and Magicoder) also collapses on GSM8K (1.4). We did not keep E3.
+(the prompts are long), and E3 is worse on GSM8K than E1b with a similar share of math (8.8 vs 11.6). E2 (chat and Magicoder) also collapses on GSM8K (2.0). We did not keep E3. E2b, run after E5 was chosen as a check of
+the code direction, makes the mixture code-heavy (87\% Magicoder tokens) and drops to 3.84: python\_math falls from
+20.2 to 11.3, so more general code instructions hurt rather than help.
 
 \subsubsection{Math in Python instead of text}
 In E4 we replace MetaMathQA by TinyGSM. The problems are similar, but the solution is a Python function instead of a
@@ -289,11 +292,11 @@ Stage & FLOPs & \% $B$ & Detail \\
 \midrule
 $C_\text{pretrain}$ & $2.840\times10^{18}$ & 94.67 & 7,000 steps, 3.67B tokens \\
 $C_\text{SFT}$ & $1.035\times10^{17}$ & 3.45 & 255 steps, E5 mix.\ $\times3$ \\
-$C_\text{RL}$ & $5.19\times10^{15}$ & 0.17 & $2.5$M math $+$ $2.5$M code tok. \\
+$C_\text{RL}$ & $5.22\times10^{15}$ & 0.17 & $2.5$M math $+$ $2.5$M code tok. \\
 \textbf{$C_\text{total}$} & $\mathbf{2.949\times10^{18}}$ & \textbf{98.29} & within budget \\
 $C_\text{data}$ (declared) & 0 & -- & no model-based selection \\
 \midrule
-Exploration & $8.2\times10^{18}$ & 275 & Appendix~\ref{app:explore}\\
+Exploration & $8.4\times10^{18}$ & 280 & Appendix~\ref{app:explore}\\
 \bottomrule
 \end{tabular}
 \vspace{-3mm}
@@ -419,7 +422,8 @@ tinygsm\_xl \texttt{2ea40a5598a4}. Data fingerprints: metamathqa \texttt{1fdb072
 E0 & \texttt{gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1} & 43.67M & 32.85M & 85\\
 E1 & \texttt{...,tinygsm:1,metamathqa:0.63} & 43.97M & 30.60M & 87\\
 E1b & \texttt{...,metamathqa:0.5,smoltalk:0.3} & 47.0M & -- & 92\\
-E2 & \texttt{...,smoltalk:0.5,magicoder:0.67} & 44.51M & -- & --\\
+E2 & \texttt{...,smoltalk:0.5,magicoder:0.67} & 44.51M & 28.65M & 87\\
+E2b & \texttt{gsm8k:0.5,mbpp:17,tinygsm:0.4,magicoder:1.45,smoltalk:0.05} & 42.92M & 22.70M & 87\\
 E3 & \texttt{...,metamathqa:0.45,magicoder:0.4} & 44.77M & 29.03M & 88\\
 E4 & \texttt{gsm8k:4,mbpp:8,tinygsm\_big:0.8} & 44.42M & 30.91M & 88\\
 E5 & \texttt{...,tinygsm\_big:0.5,metamathqa:0.3} & 45.72M & 31.84M & 90\\
@@ -481,12 +485,12 @@ clean. The experiments, results and decisions are our own.
 
 \section{Exploration compute and reproducibility}
 \label{app:explore}
-Phase 1: one pretraining run ($1.022\times10^{18}$) and 19 SFT runs of 85 steps ($3.449\times10^{16}$ each,
-$6.55\times10^{17}$ in total). Phase 2: two pretraining runs ($2\times2.84\times10^{18}$); one long RL run
+Phase 1: one pretraining run ($1.022\times10^{18}$) and 24 SFT runs of 85 steps ($3.449\times10^{16}$ each,
+$8.28\times10^{17}$ in total). Phase 2: two pretraining runs ($2\times2.84\times10^{18}$); one long RL run
 ($\approx1.35\,F\cdot2\times10^7=2.1\times10^{16}$); the E4 chain (3 SFT runs of 255 steps, $3.1\times10^{17}$, and 3
 short RL runs, $1.5\times10^{16}$); six E5 SFT runs of 85 steps on the two new models ($2.1\times10^{17}$), three E5 SFT runs of 255 steps
 ($3.1\times10^{17}$) and their three short RL runs ($1.6\times10^{16}$). In total the exploration used about
-$8.2\times10^{18}$ FLOPs, 2.75 times the budget, of which $5.7\times10^{18}$ for the two Phase 2 pretrainings.
+$8.4\times10^{18}$ FLOPs, 2.8 times the budget, of which $5.7\times10^{18}$ for the two Phase 2 pretrainings.
 All runs used single NVIDIA L40S GPUs on the Kuma cluster (about 3.3\,s per SFT step, 33\% MFU).
 The script \texttt{runs/experiment.sh} rebuilds the submitted model from scratch (data, tokenizer, pretraining, SFT,
 RL and packaging). It only uses files from the repository and reads the number of GPUs from \texttt{NPROC}. We kept the
